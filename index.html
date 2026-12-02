@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KONEK Print & Tech | Catálogo Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060b19;
+      --bg-card: #0f172a;
+      --bg-card-hover: #16223d;
+      --border: #1e293b;
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #818cf8;
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.08), transparent 40%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 11, 25, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-wa {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-wa:hover {
+      background: rgba(34, 197, 94, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 70px;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 12px auto 48px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101f;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, var(--whatsapp-dark), var(--whatsapp));
+      color: #052e16;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.22);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    /* SECTION HEADING */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* PRODUCT GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.65);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-soft);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .card-tag.live {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .product-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .product-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 20px;
+    }
+
+    .card-highlights {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card-highlights li {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-highlights li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .card-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .product-card:hover .card-cta {
+      background: var(--primary);
+      color: #04101f;
+    }
+
+    /* WHY KONEK BANNER */
+    .features-strip {
+      background: linear-gradient(145deg, #0f172a, #0b132b);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* PRODUCT DETAIL VIEW (HOJA DE PRODUCTO) */
+    .detail-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .detail-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      flex-shrink: 0;
+    }
+
+    .detail-title-group {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .detail-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .detail-title-group h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .detail-title-group p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+      padding: 20px;
+      background: rgba(6, 11, 25, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      align-items: center;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .detail-section {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .detail-section h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 900;
+      position: absolute;
+      left: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(6, 11, 25, 0.95);
+      padding: 32px 20px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .footer-brand strong span {
+      color: var(--primary);
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .footer-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-footer-home {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-home:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    .footer-bottom {
+      max-width: 1160px;
+      margin: 20px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(30, 41, 59, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        padding: 12px 16px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .detail-actions a,
+      .detail-actions button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="showHome()">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 4V20M6 12L15 4M10 9L18 20" stroke="#04101f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18.5" cy="5.5" r="2.2" fill="#04101f"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">KONEK <span>Print & Tech</span></span>
+          <span class="brand-sub">Un toque lo cambia todo</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20interesa%20conocer%20sus%20productos" target="_blank" rel="noopener noreferrer">
+          📲 WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISTA PRINCIPAL (INDEX / CATÁLOGO) -->
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-badge">⚡ Tecnología NFC + QR + Desarrollo Web</div>
+        <h1>Soluciones físicas y digitales con <span>un solo toque</span></h1>
+        <p>
+          Integramos impresión 3D, llaveros y tarjetas inteligentes NFC/QR con plataformas web a la medida para negocios, eventos y marcas.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalogo" class="btn-primary">Explorar Productos ↓</a>
+          <a href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            💬 Cotizar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div id="catalogo" class="section-head">
+        <h2>Catálogo de Productos</h2>
+        <p>Selecciona cualquier producto para ver sus características y abrir su desarrollo en vivo</p>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <div class="features-strip">
+        <div class="feature-box">
+          <h4>📲 Sin descargar Apps</h4>
+          <p>Tus clientes solo acercan su celular al chip NFC o escanean el código QR desde cualquier dispositivo.</p>
+        </div>
+        <div class="feature-box">
+          <h4>🎨 Personalización Total</h4>
+          <p>Diseñamos cada pieza física con tu logotipo, colores de marca y enlaces listos para usar.</p>
+        </div>
+        <div class="feature-box">
+          <h4>⚡ Listo para Operar</h4>
+          <p>Entregamos hardware y desarrollo web conectados para que empieces a vender o compartir al instante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA DE DETALLE DE PRODUCTO -->
+    <section id="detailView" class="detail-view" aria-live="polite">
+      <div class="breadcrumb-bar">
+        <button type="button" class="btn-back" onclick="showHome()">
+          ← Volver al Catálogo
+        </button>
+      </div>
+
+      <div class="detail-card" id="detailContent"></div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA LIMPIO -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>KONEK <span>Print & Tech</span></strong>
+        <p>Un toque lo cambia todo ⚡ Soluciones físicas y digitales con tecnología NFC + QR</p>
+      </div>
+
+      <div class="footer-buttons">
+        <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20gustar%C3%ADa%20solicitar%20informes" target="_blank" rel="noopener noreferrer">
+          📲 WhatsApp: 55 8554 7950
+        </a>
+        <button type="button" class="btn-footer-home" onclick="showHome()">
+          🏠 Inicio
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 KONEK Print & Tech. Todos los derechos reservados.</span>
+      <span>Hardware NFC + Desarrollo Web a la Medida</span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_PHONE = "525585547950";
+
+    const PRODUCTS = [
+      {
+        id: "konektag",
+        name: "KonekTag",
+        icon: "🏷️",
+        badge: "Hardware NFC + QR",
+        hasWebDemo: false,
+        demoUrl: "",
+        shortDesc: "Llaveros, etiquetas y tarjetas inteligentes personalizadas con chip NFC y código QR de respaldo.",
+        fullDesc: "Dispositivos físicos fabricados a la medida con tecnología NFC de lectura instantánea y código QR grabado, programados para abrir al instante tu contacto, redes sociales, menú, ubicación o cualquier plataforma KONEK.",
+        highlights: [
+          "Chip NFC de alta velocidad + QR de respaldo",
+          "Compatible con iPhone y Android sin instalar apps",
+          "Personalizado con logotipo, nombre o diseño único"
+        ],
+        features: [
+          "Fabricación en impresión 3D de alta resistencia o tarjetas PVC",
+          "Programación lista para entregar y usar al momento",
+          "Ideal para negocios, creadores, parejas, mascotas y equipos de ventas",
+          "Posibilidad de actualizar el enlace de destino cuando lo necesites"
+        ],
+        useCases: [
+          "Tarjetas de presentación digitales para ejecutivos y vendedores",
+          "Llaveros inteligentes para reseñas en Google y redes sociales",
+          "Placas identificadoras con datos de contacto de emergencia",
+          "Accesorios promocionales interactivos para marcas y eventos"
+        ],
+        waText: "Hola KONEK Print & Tech, me interesa cotizar KonekTag (llaveros/tarjetas NFC)."
+      },
+      {
+        id: "konekpay",
+        name: "KonekPay",
+        icon: "💳",
+        badge: "Cobros sin Comisiones",
+        hasWebDemo: true,
+        demoUrl: "https://konekprint-stack.github.io/KonekPay/",
+        shortDesc: "Página de cobro instantáneo por transferencia con 0% de comisiones al acercar tu KonekTag.",
+        fullDesc: "Muestra tus datos bancarios, CLABE interbancaria con botón de copiado en un toque y concepto de pago desde una interfaz limpia y segura, sin depender de terminales costosas ni comisiones por venta.",
+        highlights: [
+          "0% comisiones por transacción",
+          "Copiado rápido de CLABE y tarjeta con un clic",
+          "Ideal para mostradores, entregas y cobros móviles"
+        ],
+        features: [
+          "Interfaz optimizada para abrirse en menos de 1 segundo en celular",
+          "Botones de copiado directo para evitar errores al dictar números",
+          "Personalizada con el nombre y logotipo de tu negocio",
+          "Funciona con cualquier banco y billetera móvil en México"
+        ],
+        useCases: [
+          "Locales comerciales, barberías, cafeterías y consultorios",
+          "Repartidores y entregas contra pago por transferencia",
+          "Profesionistas independientes y prestadores de servicios",
+          "Eventos, bazares y puntos de venta móviles"
+        ],
+        waText: "Hola KONEK Print & Tech, me interesa información sobre KonekPay."
+      },
+      {
+        id: "konekshop",
+        name: "KonekShop",
+        icon: "🛍️",
+        badge: "Catálogo Web Autoadministrable",
+        hasWebDemo: true,
+        demoUrl: "https://konekprint-stack.github.io/KonekShop/",
+        shortDesc: "Catálogo digital interactivo donde tus clientes exploran productos y piden directo a tu WhatsApp.",
+        fullDesc: "Tu tienda y catálogo en línea sin rentas mensuales elevadas. Permite filtrar por categorías, buscar artículos en tiempo real, recibir pedidos directos por WhatsApp y administrar precios y fotos desde tu celular.",
+        highlights: [
+          "Pedidos directos a tu WhatsApp sin intermediarios",
+          "Panel de administración para subir fotos y editar precios",
+          "Buscador y filtros automáticos por categoría"
+        ],
+        features: [
+          "Diseño adaptado a celular y computadora con los colores de tu marca",
+          "Gestión sencilla de inventario, precios y descripciones",
+          "Acceso instantáneo desde un KonekTag en tu local o empaques",
+          "Sin comisiones por cada venta realizada"
+        ],
+        useCases: [
+          "Tiendas de ropa, calzado, accesorios y regalos",
+          "Restaurantes, cafeterías y menús digitales con pedido",
+          "Distribuidores y catálogos de ventas por WhatsApp",
+          "Emprendedores que buscan vender sin plataformas complejas"
+        ],
+        waText: "Hola KONEK Print & Tech, me interesa contratar KonekShop para mi negocio."
+      },
+      {
+        id: "konekevent",
+        name: "KonekEvent",
+        icon: "💌",
+        badge: "Invitaciones Web Interactivas",
+        hasWebDemo: true,
+        demoUrl: "https://konekprint-stack.github.io/KonekEvent/",
+        shortDesc: "Invitaciones digitales elegantes con cuenta regresiva, mapas GPS, mesa de regalos y confirmación.",
+        fullDesc: "Invitaciones web interactivas diseñadas a la medida para bodas, XV años, bautizos y eventos corporativos. Incluye ubicación con enlace directo a Google Maps, itinerario, código de vestimenta y confirmación por WhatsApp.",
+        highlights: [
+          "Cuenta regresiva en tiempo real y música opcional",
+          "Botones directos a Google Maps y confirmación RSVP",
+          "Diseño personalizado según la temática del evento"
+        ],
+        features: [
+          "Secciones independientes para ceremonia, recepción e itinerario",
+          "Integración con mesa de regalos, lluvia de sobres y hospedaje",
+          "Pase digital y enlace fácil de compartir por WhatsApp",
+          "Compatible con todos los teléfonos sin descargar archivos pesados"
+        ],
+        useCases: [
+          "Bodas, XV años, bautizos y primeras comuniones",
+          "Aniversarios, graduaciones y fiestas privadas",
+          "Eventos empresariales, inauguraciones y lanzamientos",
+          "Invitaciones físicas con chip NFC integrado"
+        ],
+        waText: "Hola KONEK Print & Tech, quiero cotizar una invitación web con KonekEvent."
+      },
+      {
+        id: "konekparty",
+        name: "KonekParty",
+        icon: "📸",
+        badge: "Galería en Vivo del Evento",
+        hasWebDemo: true,
+        demoUrl: "https://konekprint-stack.github.io/KokenParty/XVPamela/index.html?token=XVPamela",
+        shortDesc: "Álbum colaborativo en vivo donde tus invitados suben fotos con marco personalizado al instante.",
+        fullDesc: "Convierte cada celular de tus invitados en una cámara oficial del evento. Al tocar el llavero KonekTag o escanear el QR en las mesas, suben sus fotos y dedicatorias que se enmarcan automáticamente y se proyectan en vivo.",
+        highlights: [
+          "Subida de fotos sin instalar apps ni iniciar sesión",
+          "Marco conmemorativo automático en cada fotografía",
+          "Respaldo en alta calidad en la nube del anfitrión"
+        ],
+        features: [
+          "Funciona directo en el navegador del celular de cualquier invitado",
+          "Modo pantalla para proyectar los recuerdos en tiempo real en el salón",
+          "Almacenamiento organizado con copia original y postal enmarcada",
+          "Llaveros o centros de mesa NFC personalizados para el evento"
+        ],
+        useCases: [
+          "Bodas y XV años con proyección en pantallas del salón",
+          "Fiestas temáticas, cumpleaños y graduaciones",
+          "Activaciones de marca y eventos corporativos",
+          "Recuerdos colaborativos listos para descargar al día siguiente"
+        ],
+        waText: "Hola KONEK Print & Tech, me interesa contratar KonekParty para mi evento."
+      },
+      {
+        id: "konekcard",
+        name: "KonekCard",
+        icon: "🎁",
+        badge: "Lealtad y Recompensas",
+        hasWebDemo: true,
+        demoUrl: "https://konekprint-stack.github.io/KonekCard/demo/index.html",
+        shortDesc: "Tarjetas y llaveros digitales de cliente frecuente para acumular visitas y canjear premios.",
+        fullDesc: "Fideliza a tus clientes sin tarjetas de cartón que se pierden o se rompen. Con cada visita registras sus sellos o puntos de forma segura y el cliente consulta su avance y promociones al instante.",
+        highlights: [
+          "Control digital de sellos, visitas y recompensas",
+          "Elimina tarjetas de papel y aumenta la recompra",
+          "Compatible con llaveros NFC o enlace personal"
+        ],
+        features: [
+          "Visualización clara de sellos acumulados y premios disponibles",
+          "Validación protegida para evitar registros falsos",
+          "Personalizada con la identidad gráfica de tu negocio",
+          "Acceso inmediato desde el celular del cliente"
+        ],
+        useCases: [
+          "Barberías, estéticas, spas y estudios de uñas",
+          "Cafeterías, restaurantes, pizzerías y dark kitchens",
+          "Autolavados, gimnasios y tiendas de conveniencia",
+          "Cualquier negocio que busque clientes recurrentes"
+        ],
+        waText: "Hola KONEK Print & Tech, me interesa implementar KonekCard en mi negocio."
+      }
+    ];
+
+    function renderCatalog() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = PRODUCTS.map(product => `
+        <article class="product-card" onclick="openProduct('${product.id}')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">${product.icon}</div>
+              <span class="card-tag ${product.hasWebDemo ? 'live' : ''}">
+                ${product.badge}
+              </span>
+            </div>
+            <h3>${product.name}</h3>
+            <p>${product.shortDesc}</p>
+            <ul class="card-highlights">
+              ${product.highlights.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-cta">
+            ${product.hasWebDemo ? "Ver ficha y demo en vivo →" : "Ver ficha y cotizar →"}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openProduct(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(product.waText)}`;
+
+      const primaryActionHtml = product.hasWebDemo
+        ? `<a href="${product.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+             🚀 Abrir Demo en Vivo
+           </a>`
+        : `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+             💬 Cotizar ${product.name}
+           </a>`;
+
+      const secondaryActionHtml = product.hasWebDemo
+        ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+             💬 Cotizar este producto
+           </a>`
+        : "";
+
+      const detailContainer = document.getElementById("detailContent");
+      detailContainer.innerHTML = `
+        <div class="detail-header">
+          <div class="detail-icon">${product.icon}</div>
+          <div class="detail-title-group">
+            <span class="detail-badge">${product.badge}</span>
+            <h1>${product.name}</h1>
+            <p>${product.fullDesc}</p>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          ${primaryActionHtml}
+          ${secondaryActionHtml}
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h3>⚡ Características Principales</h3>
+            <ul class="detail-list">
+              ${product.features.map(f => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="detail-section">
+            <h3>🎯 Ideal Para</h3>
+            <ul class="detail-list">
+              ${product.useCases.map(u => `<li>${u}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("homeView").style.display = "none";
+      const detailView = document.getElementById("detailView");
+      detailView.classList.add("active");
+
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function showHome() {
+      const detailView = document.getElementById("detailView");
+      detailView.classList.remove("active");
+      document.getElementById("homeView").style.display = "block";
+
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCatalog);
+  </script>
+</body>
+</html>
