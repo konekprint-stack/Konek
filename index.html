@@ -24,15 +24,8 @@
       --text-soft: #cbd5e1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,12 +43,8 @@
       background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { text-decoration: none; color: inherit; }
 
-    /* NAVBAR + PESTAÑAS SUPERIORES */
     header {
       position: sticky;
       top: 0;
@@ -75,12 +64,7 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 
     .brand-icon {
       width: 38px;
@@ -94,10 +78,7 @@
       flex-shrink: 0;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand-text { display: flex; flex-direction: column; }
 
     .brand-title {
       font-family: 'Space Grotesk', sans-serif;
@@ -107,21 +88,13 @@
       line-height: 1.1;
     }
 
-    .brand-title span {
-      color: var(--primary);
-    }
+    .brand-title span { color: var(--primary); }
 
     .brand-sub {
       font-size: 0.7rem;
       color: var(--text-muted);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .btn-nav-wa {
@@ -138,12 +111,8 @@
       transition: all 0.2s ease;
     }
 
-    .btn-nav-wa:hover {
-      background: rgba(34, 197, 94, 0.24);
-      transform: translateY(-1px);
-    }
+    .btn-nav-wa:hover { background: rgba(34, 197, 94, 0.24); transform: translateY(-1px); }
 
-    /* BARRA DE PESTAÑAS DE PRODUCTOS */
     .product-tabs-wrapper {
       border-top: 1px solid rgba(30, 41, 59, 0.75);
       background: rgba(15, 23, 42, 0.65);
@@ -160,9 +129,7 @@
       scrollbar-width: none;
     }
 
-    .product-tabs::-webkit-scrollbar {
-      display: none;
-    }
+    .product-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       background: transparent;
@@ -193,7 +160,6 @@
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.15);
     }
 
-    /* MAIN CONTAINER */
     main {
       flex: 1;
       max-width: 1160px;
@@ -202,12 +168,7 @@
       padding: 36px 20px 70px;
     }
 
-    /* HERO */
-    .hero {
-      text-align: center;
-      max-width: 780px;
-      margin: 12px auto 48px;
-    }
+    .hero { text-align: center; max-width: 780px; margin: 12px auto 48px; }
 
     .hero-badge {
       display: inline-flex;
@@ -238,19 +199,9 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.06rem;
-      max-width: 640px;
-      margin: 0 auto 28px;
-    }
+    .hero p { color: var(--text-muted); font-size: 1.06rem; max-width: 640px; margin: 0 auto 28px; }
 
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
     .btn-primary {
       background: linear-gradient(135deg, #0284c7, #38bdf8);
@@ -268,10 +219,7 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38); }
 
     .btn-whatsapp {
       background: linear-gradient(135deg, var(--whatsapp-dark), var(--whatsapp));
@@ -289,33 +237,12 @@
       cursor: pointer;
     }
 
-    .btn-whatsapp:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.34);
-    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.34); }
 
-    /* SECTION HEADING */
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 30px;
-    }
+    .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 30px; }
+    .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; }
+    .section-head p { color: var(--text-muted); font-size: 0.95rem; }
 
-    .section-head h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* PRODUCT GRID */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -332,8 +259,6 @@
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
       cursor: pointer;
     }
 
@@ -344,12 +269,7 @@
       box-shadow: 0 16px 36px rgba(2, 6, 23, 0.65);
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 
     .card-icon {
       width: 52px;
@@ -379,41 +299,12 @@
       border-color: rgba(56, 189, 248, 0.3);
     }
 
-    .product-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.38rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
+    .product-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.38rem; font-weight: 700; margin-bottom: 8px; }
+    .product-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 20px; }
 
-    .product-card p {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      margin-bottom: 20px;
-    }
-
-    .card-highlights {
-      list-style: none;
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .card-highlights li {
-      font-size: 0.85rem;
-      color: var(--text-soft);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-highlights li::before {
-      content: "✓";
-      color: var(--primary);
-      font-weight: 800;
-    }
+    .card-highlights { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 7px; }
+    .card-highlights li { font-size: 0.85rem; color: var(--text-soft); display: flex; align-items: center; gap: 8px; }
+    .card-highlights li::before { content: "✓"; color: var(--primary); font-weight: 800; }
 
     .card-cta {
       width: 100%;
@@ -428,12 +319,8 @@
       transition: all 0.2s ease;
     }
 
-    .product-card:hover .card-cta {
-      background: var(--primary);
-      color: #04101f;
-    }
+    .product-card:hover .card-cta { background: var(--primary); color: #04101f; }
 
-    /* WHY KONEK BANNER */
     .features-strip {
       background: linear-gradient(145deg, #0f172a, #0b132b);
       border: 1px solid var(--border);
@@ -444,44 +331,18 @@
       gap: 24px;
     }
 
-    .feature-box h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .feature-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .feature-box p { font-size: 0.88rem; color: var(--text-muted); }
 
-    .feature-box p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* PRODUCT DETAIL VIEW (HOJA DE PRODUCTO) */
-    .detail-view {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .detail-view.active {
-      display: block;
-    }
+    .detail-view { display: none; animation: fadeIn 0.25s ease; }
+    .detail-view.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .breadcrumb-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    .breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 
     .btn-back {
       background: var(--bg-card);
@@ -498,10 +359,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-back:hover {
-      border-color: var(--primary);
-      color: var(--text-main);
-    }
+    .btn-back:hover { border-color: var(--primary); color: var(--text-main); }
 
     .detail-card {
       background: var(--bg-card);
@@ -534,10 +392,7 @@
       flex-shrink: 0;
     }
 
-    .detail-title-group {
-      flex: 1;
-      min-width: 240px;
-    }
+    .detail-title-group { flex: 1; min-width: 240px; }
 
     .detail-badge {
       display: inline-block;
@@ -553,17 +408,8 @@
       margin-bottom: 10px;
     }
 
-    .detail-title-group h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .detail-title-group p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
+    .detail-title-group h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 700; margin-bottom: 8px; }
+    .detail-title-group p { color: var(--text-muted); font-size: 1.02rem; }
 
     .detail-actions {
       display: flex;
@@ -577,11 +423,7 @@
       align-items: center;
     }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 24px;
-    }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
 
     .detail-section {
       background: rgba(15, 23, 42, 0.65);
@@ -590,39 +432,12 @@
       padding: 22px;
     }
 
-    .detail-section h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .detail-section h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
 
-    .detail-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .detail-list li { font-size: 0.92rem; color: var(--text-soft); padding-left: 20px; position: relative; }
+    .detail-list li::before { content: "•"; color: var(--primary); font-weight: 900; position: absolute; left: 4px; }
 
-    .detail-list li {
-      font-size: 0.92rem;
-      color: var(--text-soft);
-      padding-left: 20px;
-      position: relative;
-    }
-
-    .detail-list li::before {
-      content: "•";
-      color: var(--primary);
-      font-weight: 900;
-      position: absolute;
-      left: 4px;
-    }
-
-    /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
       background: rgba(6, 11, 25, 0.95);
@@ -640,28 +455,11 @@
       gap: 20px;
     }
 
-    .footer-brand strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem;
-      color: var(--text-main);
-    }
+    .footer-brand strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+    .footer-brand strong span { color: var(--primary); }
+    .footer-brand p { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
 
-    .footer-brand strong span {
-      color: var(--primary);
-    }
-
-    .footer-brand p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .footer-buttons {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .footer-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 
     .btn-footer-home {
       background: var(--bg-card);
@@ -678,10 +476,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-footer-home:hover {
-      border-color: var(--primary);
-      background: var(--bg-card-hover);
-    }
+    .btn-footer-home:hover { border-color: var(--primary); background: var(--bg-card-hover); }
 
     .footer-bottom {
       max-width: 1160px;
@@ -697,26 +492,15 @@
     }
 
     @media (max-width: 640px) {
-      .nav-container {
-        padding: 12px 16px;
-      }
-      .product-tabs {
-        padding: 8px 16px;
-      }
-      .brand-sub {
-        display: none;
-      }
-      .detail-actions a,
-      .detail-actions button {
-        width: 100%;
-        justify-content: center;
-      }
+      .nav-container { padding: 12px 16px; }
+      .product-tabs { padding: 8px 16px; }
+      .brand-sub { display: none; }
+      .detail-actions a, .detail-actions button { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ENCABEZADO CON PESTAÑAS SUPERIORES -->
   <header>
     <div class="nav-container">
       <div class="brand" onclick="showHome()">
@@ -739,7 +523,6 @@
       </div>
     </div>
 
-    <!-- BARRA DE PESTAÑAS DE PRODUCTOS -->
     <nav class="product-tabs-wrapper" aria-label="Navegación de productos">
       <div class="product-tabs" id="topTabs">
         <button type="button" class="tab-btn active" data-tab="home" onclick="showHome()">🏠 Inicio</button>
@@ -754,7 +537,6 @@
   </header>
 
   <main>
-    <!-- VISTA PRINCIPAL (INDEX / CATÁLOGO) -->
     <section id="homeView">
       <div class="hero">
         <div class="hero-badge">⚡ Tecnología NFC + QR + Desarrollo Web</div>
@@ -793,26 +575,22 @@
       </div>
     </section>
 
-    <!-- VISTA DE DETALLE DE PRODUCTO -->
     <section id="detailView" class="detail-view" aria-live="polite">
       <div class="breadcrumb-bar">
         <button type="button" class="btn-back" onclick="showHome()">
           ← Volver al Catálogo
         </button>
       </div>
-
       <div class="detail-card" id="detailContent"></div>
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA LIMPIO -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
         <strong>KONEK <span>Print & Tech</span></strong>
         <p>Un toque lo cambia todo ⚡ Soluciones físicas y digitales con tecnología NFC + QR</p>
       </div>
-
       <div class="footer-buttons">
         <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20gustar%C3%ADa%20solicitar%20informes" target="_blank" rel="noopener noreferrer">
           📲 WhatsApp: 55 8554 7950
@@ -822,7 +600,6 @@
         </button>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© 2026 KONEK Print & Tech. Todos los derechos reservados.</span>
       <span>Hardware NFC + Desarrollo Web a la Medida</span>
@@ -1011,6 +788,7 @@
 
     function renderCatalog() {
       const grid = document.getElementById("productsGrid");
+      if (!grid) return;
       grid.innerHTML = PRODUCTS.map(product => `
         <article class="product-card" onclick="openProduct('${product.id}')">
           <div>
@@ -1111,7 +889,11 @@
       }
     }
 
-    document.addEventListener("DOMContentLoaded", renderCatalog);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", renderCatalog);
+    } else {
+      renderCatalog();
+    }
   </script>
 </body>
 </html>
