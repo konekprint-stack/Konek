@@ -55,12 +55,12 @@
       color: inherit;
     }
 
-    /* NAVBAR */
+    /* NAVBAR + PESTAÑAS SUPERIORES */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(6, 11, 25, 0.88);
+      background: rgba(6, 11, 25, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -68,7 +68,7 @@
     .nav-container {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -83,9 +83,9 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       display: flex;
       align-items: center;
@@ -101,7 +101,7 @@
 
     .brand-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: 0.4px;
       line-height: 1.1;
@@ -112,7 +112,7 @@
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -141,6 +141,56 @@
     .btn-nav-wa:hover {
       background: rgba(34, 197, 94, 0.24);
       transform: translateY(-1px);
+    }
+
+    /* BARRA DE PESTAÑAS DE PRODUCTOS */
+    .product-tabs-wrapper {
+      border-top: 1px solid rgba(30, 41, 59, 0.75);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .product-tabs {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .product-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--primary);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.15);
     }
 
     /* MAIN CONTAINER */
@@ -242,26 +292,6 @@
     .btn-whatsapp:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(34, 197, 94, 0.34);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      background: var(--bg-card-hover);
     }
 
     /* SECTION HEADING */
@@ -670,6 +700,9 @@
       .nav-container {
         padding: 12px 16px;
       }
+      .product-tabs {
+        padding: 8px 16px;
+      }
       .brand-sub {
         display: none;
       }
@@ -683,381 +716,9 @@
 </head>
 <body>
 
-  <!-- ENCABEZADO -->
+  <!-- ENCABEZADO CON PESTAÑAS SUPERIORES -->
   <header>
     <div class="nav-container">
       <div class="brand" onclick="showHome()">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M6 4V20M6 12L15 4M10 9L18 20" stroke="#04101f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18.5" cy="5.5" r="2.2" fill="#04101f"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">KONEK <span>Print & Tech</span></span>
-          <span class="brand-sub">Un toque lo cambia todo</span>
-        </div>
-      </div>
-
-      <div class="nav-actions">
-        <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20interesa%20conocer%20sus%20productos" target="_blank" rel="noopener noreferrer">
-          📲 WhatsApp
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- VISTA PRINCIPAL (INDEX / CATÁLOGO) -->
-    <section id="homeView">
-      <div class="hero">
-        <div class="hero-badge">⚡ Tecnología NFC + QR + Desarrollo Web</div>
-        <h1>Soluciones físicas y digitales con <span>un solo toque</span></h1>
-        <p>
-          Integramos impresión 3D, llaveros y tarjetas inteligentes NFC/QR con plataformas web a la medida para negocios, eventos y marcas.
-        </p>
-        <div class="hero-buttons">
-          <a href="#catalogo" class="btn-primary">Explorar Productos ↓</a>
-          <a href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-            💬 Cotizar por WhatsApp
-          </a>
-        </div>
-      </div>
-
-      <div id="catalogo" class="section-head">
-        <h2>Catálogo de Productos</h2>
-        <p>Selecciona cualquier producto para ver sus características y abrir su desarrollo en vivo</p>
-      </div>
-
-      <div class="products-grid" id="productsGrid"></div>
-
-      <div class="features-strip">
-        <div class="feature-box">
-          <h4>📲 Sin descargar Apps</h4>
-          <p>Tus clientes solo acercan su celular al chip NFC o escanean el código QR desde cualquier dispositivo.</p>
-        </div>
-        <div class="feature-box">
-          <h4>🎨 Personalización Total</h4>
-          <p>Diseñamos cada pieza física con tu logotipo, colores de marca y enlaces listos para usar.</p>
-        </div>
-        <div class="feature-box">
-          <h4>⚡ Listo para Operar</h4>
-          <p>Entregamos hardware y desarrollo web conectados para que empieces a vender o compartir al instante.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISTA DE DETALLE DE PRODUCTO -->
-    <section id="detailView" class="detail-view" aria-live="polite">
-      <div class="breadcrumb-bar">
-        <button type="button" class="btn-back" onclick="showHome()">
-          ← Volver al Catálogo
-        </button>
-      </div>
-
-      <div class="detail-card" id="detailContent"></div>
-    </section>
-  </main>
-
-  <!-- PIE DE PÁGINA LIMPIO -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <strong>KONEK <span>Print & Tech</span></strong>
-        <p>Un toque lo cambia todo ⚡ Soluciones físicas y digitales con tecnología NFC + QR</p>
-      </div>
-
-      <div class="footer-buttons">
-        <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20gustar%C3%ADa%20solicitar%20informes" target="_blank" rel="noopener noreferrer">
-          📲 WhatsApp: 55 8554 7950
-        </a>
-        <button type="button" class="btn-footer-home" onclick="showHome()">
-          🏠 Inicio
-        </button>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 KONEK Print & Tech. Todos los derechos reservados.</span>
-      <span>Hardware NFC + Desarrollo Web a la Medida</span>
-    </div>
-  </footer>
-
-  <script>
-    const WHATSAPP_PHONE = "525585547950";
-
-    const PRODUCTS = [
-      {
-        id: "konektag",
-        name: "KonekTag",
-        icon: "🏷️",
-        badge: "Hardware NFC + QR",
-        hasWebDemo: false,
-        demoUrl: "",
-        shortDesc: "Llaveros, etiquetas y tarjetas inteligentes personalizadas con chip NFC y código QR de respaldo.",
-        fullDesc: "Dispositivos físicos fabricados a la medida con tecnología NFC de lectura instantánea y código QR grabado, programados para abrir al instante tu contacto, redes sociales, menú, ubicación o cualquier plataforma KONEK.",
-        highlights: [
-          "Chip NFC de alta velocidad + QR de respaldo",
-          "Compatible con iPhone y Android sin instalar apps",
-          "Personalizado con logotipo, nombre o diseño único"
-        ],
-        features: [
-          "Fabricación en impresión 3D de alta resistencia o tarjetas PVC",
-          "Programación lista para entregar y usar al momento",
-          "Ideal para negocios, creadores, parejas, mascotas y equipos de ventas",
-          "Posibilidad de actualizar el enlace de destino cuando lo necesites"
-        ],
-        useCases: [
-          "Tarjetas de presentación digitales para ejecutivos y vendedores",
-          "Llaveros inteligentes para reseñas en Google y redes sociales",
-          "Placas identificadoras con datos de contacto de emergencia",
-          "Accesorios promocionales interactivos para marcas y eventos"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa cotizar KonekTag (llaveros/tarjetas NFC)."
-      },
-      {
-        id: "konekpay",
-        name: "KonekPay",
-        icon: "💳",
-        badge: "Cobros sin Comisiones",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KonekPay/",
-        shortDesc: "Página de cobro instantáneo por transferencia con 0% de comisiones al acercar tu KonekTag.",
-        fullDesc: "Muestra tus datos bancarios, CLABE interbancaria con botón de copiado en un toque y concepto de pago desde una interfaz limpia y segura, sin depender de terminales costosas ni comisiones por venta.",
-        highlights: [
-          "0% comisiones por transacción",
-          "Copiado rápido de CLABE y tarjeta con un clic",
-          "Ideal para mostradores, entregas y cobros móviles"
-        ],
-        features: [
-          "Interfaz optimizada para abrirse en menos de 1 segundo en celular",
-          "Botones de copiado directo para evitar errores al dictar números",
-          "Personalizada con el nombre y logotipo de tu negocio",
-          "Funciona con cualquier banco y billetera móvil en México"
-        ],
-        useCases: [
-          "Locales comerciales, barberías, cafeterías y consultorios",
-          "Repartidores y entregas contra pago por transferencia",
-          "Profesionistas independientes y prestadores de servicios",
-          "Eventos, bazares y puntos de venta móviles"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa información sobre KonekPay."
-      },
-      {
-        id: "konekshop",
-        name: "KonekShop",
-        icon: "🛍️",
-        badge: "Catálogo Web Autoadministrable",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KonekShop/",
-        shortDesc: "Catálogo digital interactivo donde tus clientes exploran productos y piden directo a tu WhatsApp.",
-        fullDesc: "Tu tienda y catálogo en línea sin rentas mensuales elevadas. Permite filtrar por categorías, buscar artículos en tiempo real, recibir pedidos directos por WhatsApp y administrar precios y fotos desde tu celular.",
-        highlights: [
-          "Pedidos directos a tu WhatsApp sin intermediarios",
-          "Panel de administración para subir fotos y editar precios",
-          "Buscador y filtros automáticos por categoría"
-        ],
-        features: [
-          "Diseño adaptado a celular y computadora con los colores de tu marca",
-          "Gestión sencilla de inventario, precios y descripciones",
-          "Acceso instantáneo desde un KonekTag en tu local o empaques",
-          "Sin comisiones por cada venta realizada"
-        ],
-        useCases: [
-          "Tiendas de ropa, calzado, accesorios y regalos",
-          "Restaurantes, cafeterías y menús digitales con pedido",
-          "Distribuidores y catálogos de ventas por WhatsApp",
-          "Emprendedores que buscan vender sin plataformas complejas"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa contratar KonekShop para mi negocio."
-      },
-      {
-        id: "konekevent",
-        name: "KonekEvent",
-        icon: "💌",
-        badge: "Invitaciones Web Interactivas",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KonekEvent/",
-        shortDesc: "Invitaciones digitales elegantes con cuenta regresiva, mapas GPS, mesa de regalos y confirmación.",
-        fullDesc: "Invitaciones web interactivas diseñadas a la medida para bodas, XV años, bautizos y eventos corporativos. Incluye ubicación con enlace directo a Google Maps, itinerario, código de vestimenta y confirmación por WhatsApp.",
-        highlights: [
-          "Cuenta regresiva en tiempo real y música opcional",
-          "Botones directos a Google Maps y confirmación RSVP",
-          "Diseño personalizado según la temática del evento"
-        ],
-        features: [
-          "Secciones independientes para ceremonia, recepción e itinerario",
-          "Integración con mesa de regalos, lluvia de sobres y hospedaje",
-          "Pase digital y enlace fácil de compartir por WhatsApp",
-          "Compatible con todos los teléfonos sin descargar archivos pesados"
-        ],
-        useCases: [
-          "Bodas, XV años, bautizos y primeras comuniones",
-          "Aniversarios, graduaciones y fiestas privadas",
-          "Eventos empresariales, inauguraciones y lanzamientos",
-          "Invitaciones físicas con chip NFC integrado"
-        ],
-        waText: "Hola KONEK Print & Tech, quiero cotizar una invitación web con KonekEvent."
-      },
-      {
-        id: "konekparty",
-        name: "KonekParty",
-        icon: "📸",
-        badge: "Galería en Vivo del Evento",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KokenParty/XVPamela/index.html?token=XVPamela",
-        shortDesc: "Álbum colaborativo en vivo donde tus invitados suben fotos con marco personalizado al instante.",
-        fullDesc: "Convierte cada celular de tus invitados en una cámara oficial del evento. Al tocar el llavero KonekTag o escanear el QR en las mesas, suben sus fotos y dedicatorias que se enmarcan automáticamente y se proyectan en vivo.",
-        highlights: [
-          "Subida de fotos sin instalar apps ni iniciar sesión",
-          "Marco conmemorativo automático en cada fotografía",
-          "Respaldo en alta calidad en la nube del anfitrión"
-        ],
-        features: [
-          "Funciona directo en el navegador del celular de cualquier invitado",
-          "Modo pantalla para proyectar los recuerdos en tiempo real en el salón",
-          "Almacenamiento organizado con copia original y postal enmarcada",
-          "Llaveros o centros de mesa NFC personalizados para el evento"
-        ],
-        useCases: [
-          "Bodas y XV años con proyección en pantallas del salón",
-          "Fiestas temáticas, cumpleaños y graduaciones",
-          "Activaciones de marca y eventos corporativos",
-          "Recuerdos colaborativos listos para descargar al día siguiente"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa contratar KonekParty para mi evento."
-      },
-      {
-        id: "konekcard",
-        name: "KonekCard",
-        icon: "🎁",
-        badge: "Lealtad y Recompensas",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KonekCard/demo/index.html",
-        shortDesc: "Tarjetas y llaveros digitales de cliente frecuente para acumular visitas y canjear premios.",
-        fullDesc: "Fideliza a tus clientes sin tarjetas de cartón que se pierden o se rompen. Con cada visita registras sus sellos o puntos de forma segura y el cliente consulta su avance y promociones al instante.",
-        highlights: [
-          "Control digital de sellos, visitas y recompensas",
-          "Elimina tarjetas de papel y aumenta la recompra",
-          "Compatible con llaveros NFC o enlace personal"
-        ],
-        features: [
-          "Visualización clara de sellos acumulados y premios disponibles",
-          "Validación protegida para evitar registros falsos",
-          "Personalizada con la identidad gráfica de tu negocio",
-          "Acceso inmediato desde el celular del cliente"
-        ],
-        useCases: [
-          "Barberías, estéticas, spas y estudios de uñas",
-          "Cafeterías, restaurantes, pizzerías y dark kitchens",
-          "Autolavados, gimnasios y tiendas de conveniencia",
-          "Cualquier negocio que busque clientes recurrentes"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa implementar KonekCard en mi negocio."
-      }
-    ];
-
-    function renderCatalog() {
-      const grid = document.getElementById("productsGrid");
-      grid.innerHTML = PRODUCTS.map(product => `
-        <article class="product-card" onclick="openProduct('${product.id}')">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">${product.icon}</div>
-              <span class="card-tag ${product.hasWebDemo ? 'live' : ''}">
-                ${product.badge}
-              </span>
-            </div>
-            <h3>${product.name}</h3>
-            <p>${product.shortDesc}</p>
-            <ul class="card-highlights">
-              ${product.highlights.map(item => `<li>${item}</li>`).join("")}
-            </ul>
-          </div>
-          <div class="card-cta">
-            ${product.hasWebDemo ? "Ver ficha y demo en vivo →" : "Ver ficha y cotizar →"}
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function openProduct(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-
-      const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(product.waText)}`;
-
-      const primaryActionHtml = product.hasWebDemo
-        ? `<a href="${product.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-             🚀 Abrir Demo en Vivo
-           </a>`
-        : `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-             💬 Cotizar ${product.name}
-           </a>`;
-
-      const secondaryActionHtml = product.hasWebDemo
-        ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-             💬 Cotizar este producto
-           </a>`
-        : "";
-
-      const detailContainer = document.getElementById("detailContent");
-      detailContainer.innerHTML = `
-        <div class="detail-header">
-          <div class="detail-icon">${product.icon}</div>
-          <div class="detail-title-group">
-            <span class="detail-badge">${product.badge}</span>
-            <h1>${product.name}</h1>
-            <p>${product.fullDesc}</p>
-          </div>
-        </div>
-
-        <div class="detail-actions">
-          ${primaryActionHtml}
-          ${secondaryActionHtml}
-        </div>
-
-        <div class="detail-grid">
-          <div class="detail-section">
-            <h3>⚡ Características Principales</h3>
-            <ul class="detail-list">
-              ${product.features.map(f => `<li>${f}</li>`).join("")}
-            </ul>
-          </div>
-
-          <div class="detail-section">
-            <h3>🎯 Ideal Para</h3>
-            <ul class="detail-list">
-              ${product.useCases.map(u => `<li>${u}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("homeView").style.display = "none";
-      const detailView = document.getElementById("detailView");
-      detailView.classList.add("active");
-
-      try {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (e) {
-        window.scrollTo(0, 0);
-      }
-    }
-
-    function showHome() {
-      const detailView = document.getElementById("detailView");
-      detailView.classList.remove("active");
-      document.getElementById("homeView").style.display = "block";
-
-      try {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (e) {
-        window.scrollTo(0, 0);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", renderCatalog);
-  </script>
-</body>
-</html>
+          <svg width="22" height="22" viewBox="0 0
