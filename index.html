@@ -19,6 +19,7 @@
       --accent: #818cf8;
       --whatsapp: #22c55e;
       --whatsapp-dark: #16a34a;
+      --danger: #ef4444;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-soft: #cbd5e1;
@@ -97,6 +98,8 @@
       text-transform: uppercase;
     }
 
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
     .btn-nav-wa {
       background: rgba(34, 197, 94, 0.14);
       color: #4ade80;
@@ -112,6 +115,27 @@
     }
 
     .btn-nav-wa:hover { background: rgba(34, 197, 94, 0.24); transform: translateY(-1px); }
+
+    .btn-admin-gear {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin-gear:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
 
     .product-tabs-wrapper {
       border-top: 1px solid rgba(30, 41, 59, 0.75);
@@ -168,7 +192,7 @@
       padding: 36px 20px 70px;
     }
 
-    .hero { text-align: center; max-width: 780px; margin: 12px auto 48px; }
+    .hero { text-align: center; max-width: 780px; margin: 12px auto 38px; }
 
     .hero-badge {
       display: inline-flex;
@@ -238,6 +262,110 @@
     }
 
     .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.34); }
+
+    /* REPRODUCTOR CENTRAL DE COMERCIALES */
+    .commercials-showcase {
+      max-width: 440px;
+      margin: 0 auto 54px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.75);
+      text-align: center;
+    }
+
+    .showcase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .showcase-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .showcase-counter {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+      background: #030712;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-empty-state {
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .showcase-caption {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .showcase-controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-player {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-player:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 30px; }
     .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; }
@@ -334,6 +462,7 @@
     .feature-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .feature-box p { font-size: 0.88rem; color: var(--text-muted); }
 
+    /* VISTA DETALLE DE PRODUCTO */
     .detail-view { display: none; animation: fadeIn 0.25s ease; }
     .detail-view.active { display: block; }
 
@@ -438,6 +567,107 @@
     .detail-list li { font-size: 0.92rem; color: var(--text-soft); padding-left: 20px; position: relative; }
     .detail-list li::before { content: "•"; color: var(--primary); font-weight: 900; position: absolute; left: 4px; }
 
+    /* MODAL ADMIN COMERCIALES */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-top h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--primary); }
+
+    .btn-close-modal {
+      background: rgba(148, 163, 184, 0.14);
+      border: none;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .admin-group { margin-bottom: 16px; text-align: left; }
+    .admin-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin-bottom: 6px; }
+
+    .admin-input {
+      width: 100%;
+      background: #060b19;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .admin-input:focus { outline: none; border-color: var(--primary); }
+
+    .video-admin-list {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-admin-item {
+      background: #060b19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .video-admin-info { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .video-admin-info small { display: block; color: var(--text-muted); font-size: 0.74rem; }
+
+    .btn-del-video {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-del-video:hover { background: var(--danger); color: #fff; }
+
     footer {
       border-top: 1px solid var(--border);
       background: rgba(6, 11, 25, 0.95);
@@ -520,6 +750,9 @@
         <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20interesa%20conocer%20sus%20productos" target="_blank" rel="noopener noreferrer">
           📲 WhatsApp
         </a>
+        <button type="button" class="btn-admin-gear" onclick="openAdminModal()" title="Administrar comerciales">
+          ⚙️
+        </button>
       </div>
     </div>
 
@@ -549,6 +782,31 @@
           <a href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
             💬 Cotizar por WhatsApp
           </a>
+        </div>
+      </div>
+
+      <!-- REPRODUCTOR CENTRAL CÍCLICO Y ALEATORIO DE COMERCIALES -->
+      <div class="commercials-showcase" id="commercialsBox">
+        <div class="showcase-header">
+          <span class="showcase-badge">🎬 Comerciales en Acción</span>
+          <span class="showcase-counter" id="videoCounter">0 / 0</span>
+        </div>
+
+        <div class="video-frame" id="videoFrameContainer">
+          <video id="commercialPlayer" playsinline muted autoplay></video>
+          <div class="video-empty-state" id="videoEmptyState" style="display:none;">
+            <span>🎞️ Aún no hay comerciales cargados.</span>
+            <button type="button" class="btn-primary" style="padding:9px 16px; font-size:0.85rem;" onclick="openAdminModal()">
+              + Subir primer comercial
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-caption" id="videoTitle">Conoce KONEK Print & Tech</div>
+
+        <div class="showcase-controls" id="videoControls">
+          <button type="button" class="btn-player" id="btnToggleMute" onclick="toggleMuteVideo()">🔇 Activar audio</button>
+          <button type="button" class="btn-player" onclick="playNextRandomVideo()">⏭️ Siguiente aleatorio</button>
         </div>
       </div>
 
@@ -585,6 +843,49 @@
     </section>
   </main>
 
+  <!-- MODAL ADMINISTRADOR DE COMERCIALES -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🎬 Gestor de Comerciales</h3>
+        <button type="button" class="btn-close-modal" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="adminLoginPanel">
+        <div class="admin-group">
+          <label for="adminPassInput">Contraseña de administrador:</label>
+          <input type="password" id="adminPassInput" class="admin-input" placeholder="Ingresa tu clave..." onkeydown="if(event.key==='Enter') verifyAdminPass()" />
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="verifyAdminPass()">
+          🔓 Entrar al Gestor
+        </button>
+      </div>
+
+      <div id="adminEditorPanel" style="display:none;">
+        <div class="admin-group">
+          <label for="newVideoTitle">Título del comercial (ej. KonekTag en acción):</label>
+          <input type="text" id="newVideoTitle" class="admin-input" placeholder="Escribe un título corto..." />
+        </div>
+
+        <div class="admin-group">
+          <label for="newVideoFile">Opción A: Subir archivo de video desde tu dispositivo (.mp4):</label>
+          <input type="file" id="newVideoFile" class="admin-input" accept="video/mp4,video/webm,video/quicktime" />
+        </div>
+
+        <div class="admin-group">
+          <label for="newVideoUrl">Opción B: O pegar ruta/enlace directo del video (ej. videos/spot1.mp4):</label>
+          <input type="text" id="newVideoUrl" class="admin-input" placeholder="videos/comercial1.mp4 o https://..." />
+        </div>
+
+        <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="addCommercial()">
+          ➕ Agregar Comercial al Carrusel
+        </button>
+
+        <div class="video-admin-list" id="adminVideoList"></div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -608,6 +909,18 @@
 
   <script>
     const WHATSAPP_PHONE = "525585547950";
+    const ADMIN_PASS = "konek2026";
+    const STORAGE_KEY_VIDEOS = "konek_commercials_v1";
+
+    // Lista base por defecto (puedes agregar rutas de tu repo GitHub aquí o desde el gestor ⚙️)
+    const DEFAULT_COMMERCIALS = [
+      // Ejemplo cuando subas archivos a tu carpeta videos/ en GitHub:
+      // { id: "c1", title: "KonekTag: Un toque lo cambia todo", src: "videos/konektag.mp4" }
+    ];
+
+    let commercials = [];
+    let currentVideoId = null;
+    let adminUnlocked = false;
 
     const PRODUCTS = [
       {
@@ -780,6 +1093,182 @@
       }
     ];
 
+    /* ================= GESTIÓN DE COMERCIALES ALEATORIOS ================= */
+    function loadCommercials() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_VIDEOS);
+        commercials = saved ? JSON.parse(saved) : [...DEFAULT_COMMERCIALS];
+      } catch (e) {
+        commercials = [...DEFAULT_COMMERCIALS];
+      }
+      initPlayer();
+    }
+
+    function saveCommercials() {
+      try {
+        localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(commercials));
+      } catch (e) {
+        alert("⚠️ El archivo es muy pesado para guardarse en memoria local. Sube el .mp4 a tu carpeta videos/ en GitHub y agrega su enlace.");
+      }
+    }
+
+    function initPlayer() {
+      const player = document.getElementById("commercialPlayer");
+      const emptyBox = document.getElementById("videoEmptyState");
+      const controls = document.getElementById("videoControls");
+      const counter = document.getElementById("videoCounter");
+      const titleEl = document.getElementById("videoTitle");
+
+      if (!commercials || commercials.length === 0) {
+        player.style.display = "none";
+        player.removeAttribute("src");
+        emptyBox.style.display = "flex";
+        controls.style.display = "none";
+        counter.textContent = "0 / 0";
+        titleEl.textContent = "Agrega tus comerciales desde ⚙️";
+        return;
+      }
+
+      emptyBox.style.display = "none";
+      player.style.display = "block";
+      controls.style.display = "flex";
+
+      player.onended = () => playNextRandomVideo();
+      player.onerror = () => {
+        if (commercials.length > 1) playNextRandomVideo();
+      };
+
+      playNextRandomVideo();
+    }
+
+    function playNextRandomVideo() {
+      if (!commercials || commercials.length === 0) return;
+
+      let candidates = commercials;
+      if (commercials.length > 1 && currentVideoId) {
+        candidates = commercials.filter(v => v.id !== currentVideoId);
+      }
+
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      currentVideoId = chosen.id;
+
+      const idx = commercials.findIndex(v => v.id === chosen.id) + 1;
+      document.getElementById("videoCounter").textContent = `${idx} / ${commercials.length}`;
+      document.getElementById("videoTitle").textContent = chosen.title || "Comercial KONEK";
+
+      const player = document.getElementById("commercialPlayer");
+      player.src = chosen.src;
+      player.play().catch(() => {});
+    }
+
+    function toggleMuteVideo() {
+      const player = document.getElementById("commercialPlayer");
+      const btn = document.getElementById("btnToggleMute");
+      player.muted = !player.muted;
+      btn.textContent = player.muted ? "🔇 Activar audio" : "🔊 Silenciar";
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      if (adminUnlocked) {
+        document.getElementById("adminLoginPanel").style.display = "none";
+        document.getElementById("adminEditorPanel").style.display = "block";
+        renderAdminVideoList();
+      } else {
+        document.getElementById("adminLoginPanel").style.display = "block";
+        document.getElementById("adminEditorPanel").style.display = "none";
+        document.getElementById("adminPassInput").value = "";
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function verifyAdminPass() {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASS) {
+        adminUnlocked = true;
+        document.getElementById("adminLoginPanel").style.display = "none";
+        document.getElementById("adminEditorPanel").style.display = "block";
+        renderAdminVideoList();
+      } else {
+        alert("Contraseña incorrecta");
+      }
+    }
+
+    function addCommercial() {
+      const titleInput = document.getElementById("newVideoTitle");
+      const fileInput = document.getElementById("newVideoFile");
+      const urlInput = document.getElementById("newVideoUrl");
+
+      const title = titleInput.value.trim() || "Comercial KONEK Print & Tech";
+      const file = fileInput.files && fileInput.files[0];
+      const manualUrl = urlInput.value.trim();
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          commercials.push({
+            id: "vid_" + Date.now(),
+            title: title,
+            src: e.target.result
+          });
+          saveCommercials();
+          titleInput.value = "";
+          fileInput.value = "";
+          urlInput.value = "";
+          renderAdminVideoList();
+          initPlayer();
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (manualUrl) {
+        commercials.push({
+          id: "vid_" + Date.now(),
+          title: title,
+          src: manualUrl
+        });
+        saveCommercials();
+        titleInput.value = "";
+        urlInput.value = "";
+        renderAdminVideoList();
+        initPlayer();
+        return;
+      }
+
+      alert("Selecciona un archivo de video o escribe el enlace/ruta del comercial.");
+    }
+
+    function deleteCommercial(id) {
+      commercials = commercials.filter(v => v.id !== id);
+      if (currentVideoId === id) currentVideoId = null;
+      saveCommercials();
+      renderAdminVideoList();
+      initPlayer();
+    }
+
+    function renderAdminVideoList() {
+      const listEl = document.getElementById("adminVideoList");
+      if (commercials.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.84rem; color:#94a3b8; text-align:center;">No hay comerciales agregados aún.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = commercials.map((v, i) => `
+        <div class="video-admin-item">
+          <div class="video-admin-info">
+            <strong>${i + 1}. ${v.title}</strong>
+            <small>${v.src.startsWith("data:") ? "Archivo local cargado" : v.src}</small>
+          </div>
+          <button type="button" class="btn-del-video" onclick="deleteCommercial('${v.id}')">🗑️ Borrar</button>
+        </div>
+      `).join("");
+    }
+
+    /* ================= NAVEGACIÓN DE PRODUCTOS ================= */
     function setActiveTab(tabKey) {
       document.querySelectorAll("#topTabs .tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
@@ -889,10 +1378,15 @@
       }
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", renderCatalog);
-    } else {
+    function initApp() {
       renderCatalog();
+      loadCommercials();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
     }
   </script>
 </body>
