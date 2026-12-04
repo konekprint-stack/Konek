@@ -567,7 +567,7 @@
     .detail-list li { font-size: 0.92rem; color: var(--text-soft); padding-left: 20px; position: relative; }
     .detail-list li::before { content: "•"; color: var(--primary); font-weight: 900; position: absolute; left: 4px; }
 
-    /* MODAL ADMIN COMERCIALES */
+    /* MODAL ADMIN + CONTADOR DE VISITAS */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -614,6 +614,38 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
+    }
+
+    .stats-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-label {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .stats-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stats-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
     }
 
     .admin-group { margin-bottom: 16px; text-align: left; }
@@ -750,7 +782,7 @@
         <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20interesa%20conocer%20sus%20productos" target="_blank" rel="noopener noreferrer">
           📲 WhatsApp
         </a>
-        <button type="button" class="btn-admin-gear" onclick="openAdminModal()" title="Administrar comerciales">
+        <button type="button" class="btn-admin-gear" onclick="openAdminModal()" title="Estadísticas y comerciales">
           ⚙️
         </button>
       </div>
@@ -843,11 +875,11 @@
     </section>
   </main>
 
-  <!-- MODAL ADMINISTRADOR DE COMERCIALES -->
+  <!-- MODAL ADMINISTRADOR (CONTADOR DE VISITAS + COMERCIALES) -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>🎬 Gestor de Comerciales</h3>
+        <h3>⚙️ Panel KONEK Print & Tech</h3>
         <button type="button" class="btn-close-modal" onclick="closeAdminModal()">✕</button>
       </div>
 
@@ -857,11 +889,20 @@
           <input type="password" id="adminPassInput" class="admin-input" placeholder="Ingresa tu clave..." onkeydown="if(event.key==='Enter') verifyAdminPass()" />
         </div>
         <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="verifyAdminPass()">
-          🔓 Entrar al Gestor
+          🔓 Entrar al Panel
         </button>
       </div>
 
       <div id="adminEditorPanel" style="display:none;">
+        <!-- CONTADOR GLOBAL DE VISITAS -->
+        <div class="stats-card">
+          <div>
+            <div class="stats-label">👁️ Visitas Totales del Portal</div>
+            <span class="stats-sub">Conteo global acumulado en tiempo real</span>
+          </div>
+          <div class="stats-number" id="visitCountDisplay">...</div>
+        </div>
+
         <div class="admin-group">
           <label for="newVideoTitle">Título del comercial (ej. KonekTag en acción):</label>
           <input type="text" id="newVideoTitle" class="admin-input" placeholder="Escribe un título corto..." />
@@ -911,16 +952,15 @@
     const WHATSAPP_PHONE = "525585547950";
     const ADMIN_PASS = "konek2026";
     const STORAGE_KEY_VIDEOS = "konek_commercials_v1";
+    const COUNTER_NAMESPACE = "konekprint-stack-portal";
+    const COUNTER_KEY = "visitas-totales";
 
-    // Lista base por defecto (puedes agregar rutas de tu repo GitHub aquí o desde el gestor ⚙️)
-    const DEFAULT_COMMERCIALS = [
-      // Ejemplo cuando subas archivos a tu carpeta videos/ en GitHub:
-      // { id: "c1", title: "KonekTag: Un toque lo cambia todo", src: "videos/konektag.mp4" }
-    ];
+    const DEFAULT_COMMERCIALS = [];
 
     let commercials = [];
     let currentVideoId = null;
     let adminUnlocked = false;
+    let totalVisitsCache = null;
 
     const PRODUCTS = [
       {
@@ -1093,6 +1133,38 @@
       }
     ];
 
+    /* ================= CONTADOR GLOBAL DE VISITAS ================= */
+    function trackPageVisit() {
+      const alreadyCounted = sessionStorage.getItem("konek_visit_counted");
+      const endpoint = alreadyCounted
+        ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`
+        : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`;
+
+      fetch(endpoint)
+        .then(res => res.json())
+        .then(data => {
+          if (data && typeof data.count === "number") {
+            totalVisitsCache = data.count;
+            sessionStorage.setItem("konek_visit_counted", "1");
+            updateVisitDisplay();
+          }
+        })
+        .catch(() => {
+          totalVisitsCache = "N/D";
+          updateVisitDisplay();
+        });
+    }
+
+    function updateVisitDisplay() {
+      const el = document.getElementById("visitCountDisplay");
+      if (!el) return;
+      if (typeof totalVisitsCache === "number") {
+        el.textContent = totalVisitsCache.toLocaleString("es-MX");
+      } else if (totalVisitsCache) {
+        el.textContent = totalVisitsCache;
+      }
+    }
+
     /* ================= GESTIÓN DE COMERCIALES ALEATORIOS ================= */
     function loadCommercials() {
       try {
@@ -1173,6 +1245,7 @@
       if (adminUnlocked) {
         document.getElementById("adminLoginPanel").style.display = "none";
         document.getElementById("adminEditorPanel").style.display = "block";
+        updateVisitDisplay();
         renderAdminVideoList();
       } else {
         document.getElementById("adminLoginPanel").style.display = "block";
@@ -1191,6 +1264,7 @@
         adminUnlocked = true;
         document.getElementById("adminLoginPanel").style.display = "none";
         document.getElementById("adminEditorPanel").style.display = "block";
+        updateVisitDisplay();
         renderAdminVideoList();
       } else {
         alert("Contraseña incorrecta");
@@ -1381,6 +1455,7 @@
     function initApp() {
       renderCatalog();
       loadCommercials();
+      trackPageVisit();
     }
 
     if (document.readyState === "loading") {
