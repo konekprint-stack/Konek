@@ -3,157 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KONEK Print & Tech | Catálogo Oficial</title>
+  <title>KONEK Print & Tech | Soluciones Digitales y Llaveros Inteligentes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #060b19;
+      --bg-dark: #070b14;
       --bg-card: #0f172a;
       --bg-card-hover: #16223d;
-      --border: #1e293b;
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --accent: #818cf8;
-      --whatsapp: #22c55e;
-      --whatsapp-dark: #16a34a;
-      --danger: #ef4444;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-bright: rgba(34, 211, 238, 0.5);
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
+      --gradient-brand: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
-      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.08), transparent 40%),
-        linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
-    a { text-decoration: none; color: inherit; }
+    h1, h2, h3, .brand-font {
+      font-family: 'Outfit', sans-serif;
+    }
 
+    /* HEADER & NAV */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(6, 11, 25, 0.92);
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      background: var(--gradient-brand);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
       flex-shrink: 0;
     }
 
-    .brand-text { display: flex; flex-direction: column; }
-
-    .brand-title {
-      font-family: 'Space Grotesk', sans-serif;
+    .brand-text strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
       font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.04em;
       line-height: 1.1;
     }
 
-    .brand-title span { color: var(--primary); }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      letter-spacing: 0.6px;
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      font-weight: 700;
     }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .btn-nav-wa {
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 8px 14px;
-      border-radius: 10px;
+    .btn-wa-top {
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
     }
 
-    .btn-nav-wa:hover { background: rgba(34, 197, 94, 0.24); transform: translateY(-1px); }
+    .btn-wa-top:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
 
     .btn-admin-gear {
-      background: rgba(148, 163, 184, 0.1);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
+      color: var(--text-muted);
       width: 36px;
       height: 36px;
-      border-radius: 10px;
-      display: inline-flex;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: all 0.2s ease;
+      font-size: 0.95rem;
+      transition: all 0.2s;
     }
 
     .btn-admin-gear:hover {
-      color: var(--primary);
-      border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border-color: var(--cyan);
     }
 
-    .product-tabs-wrapper {
-      border-top: 1px solid rgba(30, 41, 59, 0.75);
+    /* TABS BAR */
+    .tabs-wrapper {
       background: rgba(15, 23, 42, 0.65);
-    }
-
-    .product-tabs {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 8px 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
       overflow-x: auto;
       scrollbar-width: none;
     }
 
-    .product-tabs::-webkit-scrollbar { display: none; }
+    .tabs-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
+    }
 
     .tab-btn {
       background: transparent;
@@ -163,1306 +181,1247 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
-      white-space: nowrap;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
+      font-family: inherit;
     }
 
     .tab-btn:hover {
       color: var(--text-main);
-      background: rgba(56, 189, 248, 0.08);
-      border-color: rgba(56, 189, 248, 0.25);
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--primary);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.15);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.4);
     }
 
+    /* MAIN CONTAINER */
     main {
       flex: 1;
-      max-width: 1160px;
+      max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 36px 20px 70px;
+      padding: 36px 20px 64px;
     }
 
-    .hero { text-align: center; max-width: 780px; margin: 12px auto 38px; }
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 44px;
+    }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--primary);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
       margin-bottom: 18px;
+      letter-spacing: 0.03em;
     }
 
     .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
-      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3.15rem);
+      font-weight: 800;
       line-height: 1.12;
       margin-bottom: 16px;
+      letter-spacing: -0.02em;
     }
 
     .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background: var(--gradient-brand);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p { color: var(--text-muted); font-size: 1.06rem; max-width: 640px; margin: 0 auto 28px; }
-
-    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #04101f;
-      font-weight: 700;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
-      transition: all 0.2s ease;
-      border: none;
-      cursor: pointer;
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
     }
 
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38); }
-
-    .btn-whatsapp {
-      background: linear-gradient(135deg, var(--whatsapp-dark), var(--whatsapp));
-      color: #052e16;
-      font-weight: 700;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.22);
-      transition: all 0.2s ease;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.34); }
-
-    /* REPRODUCTOR CENTRAL DE COMERCIALES */
-    .commercials-showcase {
-      max-width: 440px;
-      margin: 0 auto 54px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.75);
-      text-align: center;
-    }
-
-    .showcase-header {
+    .hero-pills {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 0 4px;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .showcase-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      display: inline-flex;
+    .hero-pill {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .showcase-counter {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
+    /* VIDEO REEL PLAYER */
+    .reel-section {
+      max-width: 440px;
+      margin: 0 auto 54px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .video-frame {
+    .reel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .reel-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 520px;
+      aspect-ratio: 16 / 10;
       background: #030712;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .video-frame video {
+    .reel-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    .video-empty-state {
-      padding: 28px 20px;
+    .reel-placeholder {
+      text-align: center;
+      padding: 24px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+    }
+
+    .reel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 8px;
+    }
+
+    .reel-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .reel-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* SECTION HEADERS */
+    .section-head {
+      margin-bottom: 24px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      gap: 6px;
     }
 
-    .showcase-caption {
-      margin-top: 12px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
-
-    .showcase-controls {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-player {
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      padding: 7px 13px;
-      border-radius: 10px;
+    .section-tag {
+      color: var(--cyan);
       font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
-    .btn-player:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
     }
 
-    .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 30px; }
-    .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; }
-    .section-head p { color: var(--text-muted); font-size: 0.95rem; }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
 
+    /* CARDS GRID */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 22px;
-      margin-bottom: 56px;
+      margin-bottom: 54px;
     }
 
     .product-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s ease;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
       cursor: pointer;
+      position: relative;
+      overflow: hidden;
     }
 
     .product-card:hover {
       transform: translateY(-4px);
+      border-color: var(--border-bright);
       background: var(--bg-card-hover);
-      border-color: var(--border-glow);
-      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.65);
     }
 
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
 
     .card-icon {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 1.55rem;
     }
 
-    .card-tag {
-      font-size: 0.74rem;
+    .card-badge {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--text-soft);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
     }
 
-    .card-tag.live {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--primary);
-      border-color: rgba(56, 189, 248, 0.3);
+    .card-badge.hardware {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
     }
 
-    .product-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.38rem; font-weight: 700; margin-bottom: 8px; }
-    .product-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 20px; }
+    .product-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
 
-    .card-highlights { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 7px; }
-    .card-highlights li { font-size: 0.85rem; color: var(--text-soft); display: flex; align-items: center; gap: 8px; }
-    .card-highlights li::before { content: "✓"; color: var(--primary); font-weight: 800; }
+    .product-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .plus-tag-box {
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px dashed rgba(34, 211, 238, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #cffafe;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .card-cta {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--cyan);
       font-weight: 700;
       font-size: 0.9rem;
-      text-align: center;
-      transition: all 0.2s ease;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .product-card:hover .card-cta { background: var(--primary); color: #04101f; }
-
-    .features-strip {
-      background: linear-gradient(145deg, #0f172a, #0b132b);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 32px 26px;
+    /* PLUS BANNER */
+    .plus-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(23, 37, 84, 0.85) 100%);
+      border: 1px solid var(--border-bright);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 54px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .feature-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-    .feature-box p { font-size: 0.88rem; color: var(--text-muted); }
+    @media (max-width: 780px) {
+      .plus-banner {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
 
-    /* VISTA DETALLE DE PRODUCTO */
-    .detail-view { display: none; animation: fadeIn 0.25s ease; }
-    .detail-view.active { display: block; }
+    .plus-banner h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .plus-banner p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .tier-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tier-item {
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .tier-item.featured {
+      border-color: var(--cyan);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.14);
+    }
+
+    .tier-item strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .tier-item span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* DETAIL VIEW (PRODUCT SHEET) */
+    .detail-view {
+      animation: fadeIn 0.25s ease;
+    }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-
-    .btn-back {
-      background: var(--bg-card);
+    .back-btn {
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      color: var(--text-soft);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s ease;
+      margin-bottom: 24px;
+      transition: all 0.2s;
     }
 
-    .btn-back:hover { border-color: var(--primary); color: var(--text-main); }
+    .back-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
 
     .detail-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: clamp(24px, 4vw, 44px);
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+      padding: 36px;
+    }
+
+    @media (max-width: 640px) {
+      .detail-card {
+        padding: 22px;
+      }
     }
 
     .detail-header {
       display: flex;
-      align-items: flex-start;
-      gap: 20px;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
     }
 
     .detail-icon {
       width: 68px;
       height: 68px;
       border-radius: 18px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2.1rem;
-      flex-shrink: 0;
     }
 
-    .detail-title-group { flex: 1; min-width: 240px; }
-
-    .detail-badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .detail-title h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      margin-bottom: 4px;
     }
 
-    .detail-title-group h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 700; margin-bottom: 8px; }
-    .detail-title-group p { color: var(--text-muted); font-size: 1.02rem; }
+    .detail-subtitle {
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 1rem;
+    }
 
-    .detail-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 34px;
-      padding: 20px;
-      background: rgba(6, 11, 25, 0.55);
+    .detail-desc {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 820px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-box {
+      background: rgba(7, 11, 20, 0.65);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      align-items: center;
-    }
-
-    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
-
-    .detail-section {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
     }
 
-    .detail-section h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-
-    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .detail-list li { font-size: 0.92rem; color: var(--text-soft); padding-left: 20px; position: relative; }
-    .detail-list li::before { content: "•"; color: var(--primary); font-weight: 900; position: absolute; left: 4px; }
-
-    /* MODAL ADMIN + CONTADOR DE VISITAS */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 22px;
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
-
-    .modal-top {
+    .detail-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: #fff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
 
-    .modal-top h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--primary); }
-
-    .btn-close-modal {
-      background: rgba(148, 163, 184, 0.14);
-      border: none;
-      color: var(--text-main);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .stats-card {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .stats-label {
-      font-size: 0.82rem;
-      color: var(--text-soft);
-      font-weight: 600;
-    }
-
-    .stats-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .stats-number {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1;
-    }
-
-    .admin-group { margin-bottom: 16px; text-align: left; }
-    .admin-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin-bottom: 6px; }
-
-    .admin-input {
-      width: 100%;
-      background: #060b19;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    .admin-input:focus { outline: none; border-color: var(--primary); }
-
-    .video-admin-list {
-      margin-top: 20px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
+    .feature-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .video-admin-item {
-      background: #060b19;
+    .feature-list li {
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .package-option {
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .package-option.pro {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .package-option strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .package-option p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .detail-actions {
       display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-primary-demo {
+      background: var(--gradient-brand);
+      color: #040811;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      box-shadow: 0 8px 25px rgba(34, 211, 238, 0.32);
+      transition: transform 0.2s;
     }
 
-    .video-admin-info { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .video-admin-info small { display: block; color: var(--text-muted); font-size: 0.74rem; }
+    .btn-primary-demo:hover {
+      transform: translateY(-2px);
+    }
 
-    .btn-del-video {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+    .btn-secondary-wa {
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 14px;
       font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
     }
 
-    .btn-del-video:hover { background: var(--danger); color: #fff; }
+    .btn-secondary-wa:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
 
+    /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
-      background: rgba(6, 11, 25, 0.95);
-      padding: 32px 20px;
+      background: rgba(7, 11, 20, 0.95);
+      padding: 24px 20px;
       margin-top: auto;
     }
 
     .footer-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .footer-brand strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
-    .footer-brand strong span { color: var(--primary); }
-    .footer-brand p { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+    .footer-brand {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
 
-    .footer-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-brand strong {
+      color: var(--text-main);
+    }
+
+    .footer-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     .btn-footer-home {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      gap: 6px;
+      transition: all 0.2s;
     }
 
-    .btn-footer-home:hover { border-color: var(--primary); background: var(--bg-card-hover); }
+    .btn-footer-home:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
 
-    .footer-bottom {
-      max-width: 1160px;
-      margin: 20px auto 0;
-      padding-top: 18px;
-      border-top: 1px solid rgba(30, 41, 59, 0.6);
+    /* MODAL ADMIN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
     }
 
-    @media (max-width: 640px) {
-      .nav-container { padding: 12px 16px; }
-      .product-tabs { padding: 8px 16px; }
-      .brand-sub { display: none; }
-      .detail-actions a, .detail-actions button { width: 100%; justify-content: center; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 12px;
+      color: var(--cyan);
+    }
+
+    .modal-input {
+      width: 100%;
+      background: #070b14;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .video-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
   <header>
     <div class="nav-container">
-      <div class="brand" onclick="showHome()">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M6 4V20M6 12L15 4M10 9L18 20" stroke="#04101f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18.5" cy="5.5" r="2.2" fill="#04101f"/>
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" fill="#070b14" stroke="#070b14" stroke-width="1.5" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-title">KONEK <span>Print & Tech</span></span>
-          <span class="brand-sub">Un toque lo cambia todo</span>
+          <strong>KONEK</strong>
+          <span>Print &amp; Tech</span>
         </div>
       </div>
 
-      <div class="nav-actions">
-        <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20interesa%20conocer%20sus%20productos" target="_blank" rel="noopener noreferrer">
+      <div class="header-actions">
+        <a href="https://wa.me/5215585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20vi%20su%20portafolio%20y%20me%20interesa%20cotizar%20una%20soluci%C3%B3n" target="_blank" rel="noopener" class="btn-wa-top">
           📲 WhatsApp
         </a>
-        <button type="button" class="btn-admin-gear" onclick="openAdminModal()" title="Estadísticas y comerciales">
-          ⚙️
-        </button>
+        <button class="btn-admin-gear" onclick="openAdminModal()" title="Gestionar Comerciales">⚙️</button>
       </div>
     </div>
 
-    <nav class="product-tabs-wrapper" aria-label="Navegación de productos">
-      <div class="product-tabs" id="topTabs">
-        <button type="button" class="tab-btn active" data-tab="home" onclick="showHome()">🏠 Inicio</button>
-        <button type="button" class="tab-btn" data-tab="konektag" onclick="openProduct('konektag')">🏷️ KonekTag</button>
-        <button type="button" class="tab-btn" data-tab="konekpay" onclick="openProduct('konekpay')">💳 KonekPay</button>
-        <button type="button" class="tab-btn" data-tab="konekshop" onclick="openProduct('konekshop')">🛍️ KonekShop</button>
-        <button type="button" class="tab-btn" data-tab="konekevent" onclick="openProduct('konekevent')">💌 KonekEvent</button>
-        <button type="button" class="tab-btn" data-tab="konekparty" onclick="openProduct('konekparty')">📸 KonekParty</button>
-        <button type="button" class="tab-btn" data-tab="konekcard" onclick="openProduct('konekcard')">🎁 KonekCard</button>
-      </div>
-    </nav>
+    <!-- PESTAÑAS DE NAVEGACIÓN -->
+    <div class="tabs-wrapper">
+      <nav class="tabs-bar" id="tabsBar"></nav>
+    </div>
   </header>
 
-  <main>
-    <section id="homeView">
-      <div class="hero">
-        <div class="hero-badge">⚡ Tecnología NFC + QR + Desarrollo Web</div>
-        <h1>Soluciones físicas y digitales con <span>un solo toque</span></h1>
-        <p>
-          Integramos impresión 3D, llaveros y tarjetas inteligentes NFC/QR con plataformas web a la medida para negocios, eventos y marcas.
-        </p>
-        <div class="hero-buttons">
-          <a href="#catalogo" class="btn-primary">Explorar Productos ↓</a>
-          <a href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-            💬 Cotizar por WhatsApp
-          </a>
-        </div>
-      </div>
+  <!-- CONTENIDO DINÁMICO -->
+  <main id="appMain"></main>
 
-      <!-- REPRODUCTOR CENTRAL CÍCLICO Y ALEATORIO DE COMERCIALES -->
-      <div class="commercials-showcase" id="commercialsBox">
-        <div class="showcase-header">
-          <span class="showcase-badge">🎬 Comerciales en Acción</span>
-          <span class="showcase-counter" id="videoCounter">0 / 0</span>
-        </div>
-
-        <div class="video-frame" id="videoFrameContainer">
-          <video id="commercialPlayer" playsinline muted autoplay></video>
-          <div class="video-empty-state" id="videoEmptyState" style="display:none;">
-            <span>🎞️ Aún no hay comerciales cargados.</span>
-            <button type="button" class="btn-primary" style="padding:9px 16px; font-size:0.85rem;" onclick="openAdminModal()">
-              + Subir primer comercial
-            </button>
-          </div>
-        </div>
-
-        <div class="showcase-caption" id="videoTitle">Conoce KONEK Print & Tech</div>
-
-        <div class="showcase-controls" id="videoControls">
-          <button type="button" class="btn-player" id="btnToggleMute" onclick="toggleMuteVideo()">🔇 Activar audio</button>
-          <button type="button" class="btn-player" onclick="playNextRandomVideo()">⏭️ Siguiente aleatorio</button>
-        </div>
-      </div>
-
-      <div id="catalogo" class="section-head">
-        <h2>Catálogo de Productos</h2>
-        <p>Selecciona cualquier producto para ver sus características y abrir su desarrollo en vivo</p>
-      </div>
-
-      <div class="products-grid" id="productsGrid"></div>
-
-      <div class="features-strip">
-        <div class="feature-box">
-          <h4>📲 Sin descargar Apps</h4>
-          <p>Tus clientes solo acercan su celular al chip NFC o escanean el código QR desde cualquier dispositivo.</p>
-        </div>
-        <div class="feature-box">
-          <h4>🎨 Personalización Total</h4>
-          <p>Diseñamos cada pieza física con tu logotipo, colores de marca y enlaces listos para usar.</p>
-        </div>
-        <div class="feature-box">
-          <h4>⚡ Listo para Operar</h4>
-          <p>Entregamos hardware y desarrollo web conectados para que empieces a vender o compartir al instante.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="detailView" class="detail-view" aria-live="polite">
-      <div class="breadcrumb-bar">
-        <button type="button" class="btn-back" onclick="showHome()">
-          ← Volver al Catálogo
-        </button>
-      </div>
-      <div class="detail-card" id="detailContent"></div>
-    </section>
-  </main>
-
-  <!-- MODAL ADMINISTRADOR (CONTADOR DE VISITAS + COMERCIALES) -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3>⚙️ Panel KONEK Print & Tech</h3>
-        <button type="button" class="btn-close-modal" onclick="closeAdminModal()">✕</button>
-      </div>
-
-      <div id="adminLoginPanel">
-        <div class="admin-group">
-          <label for="adminPassInput">Contraseña de administrador:</label>
-          <input type="password" id="adminPassInput" class="admin-input" placeholder="Ingresa tu clave..." onkeydown="if(event.key==='Enter') verifyAdminPass()" />
-        </div>
-        <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="verifyAdminPass()">
-          🔓 Entrar al Panel
-        </button>
-      </div>
-
-      <div id="adminEditorPanel" style="display:none;">
-        <!-- CONTADOR GLOBAL DE VISITAS -->
-        <div class="stats-card">
-          <div>
-            <div class="stats-label">👁️ Visitas Totales del Portal</div>
-            <span class="stats-sub">Conteo global acumulado en tiempo real</span>
-          </div>
-          <div class="stats-number" id="visitCountDisplay">...</div>
-        </div>
-
-        <div class="admin-group">
-          <label for="newVideoTitle">Título del comercial (ej. KonekTag en acción):</label>
-          <input type="text" id="newVideoTitle" class="admin-input" placeholder="Escribe un título corto..." />
-        </div>
-
-        <div class="admin-group">
-          <label for="newVideoFile">Opción A: Subir archivo de video desde tu dispositivo (.mp4):</label>
-          <input type="file" id="newVideoFile" class="admin-input" accept="video/mp4,video/webm,video/quicktime" />
-        </div>
-
-        <div class="admin-group">
-          <label for="newVideoUrl">Opción B: O pegar ruta/enlace directo del video (ej. videos/spot1.mp4):</label>
-          <input type="text" id="newVideoUrl" class="admin-input" placeholder="videos/comercial1.mp4 o https://..." />
-        </div>
-
-        <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="addCommercial()">
-          ➕ Agregar Comercial al Carrusel
-        </button>
-
-        <div class="video-admin-list" id="adminVideoList"></div>
-      </div>
-    </div>
-  </div>
-
+  <!-- PIE DE PÁGINA LIMPIO -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <strong>KONEK <span>Print & Tech</span></strong>
-        <p>Un toque lo cambia todo ⚡ Soluciones físicas y digitales con tecnología NFC + QR</p>
+        <strong>KONEK Print &amp; Tech</strong> — Un toque lo cambia todo ⚡
       </div>
       <div class="footer-buttons">
-        <a class="btn-nav-wa" href="https://wa.me/525585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20me%20gustar%C3%ADa%20solicitar%20informes" target="_blank" rel="noopener noreferrer">
+        <a href="https://wa.me/5215585547950?text=Hola%20KONEK,%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn-wa-top">
           📲 WhatsApp: 55 8554 7950
         </a>
-        <button type="button" class="btn-footer-home" onclick="showHome()">
+        <button class="btn-footer-home" onclick="navigateTo('home')">
           🏠 Inicio
         </button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 KONEK Print & Tech. Todos los derechos reservados.</span>
-      <span>Hardware NFC + Desarrollo Web a la Medida</span>
-    </div>
   </footer>
 
+  <!-- MODAL GESTOR DE COMERCIALES -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <h3>🎬 Gestor de Comerciales en Portada</h3>
+      <div id="adminLoginStep">
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">Ingresa tu clave de administrador para subir o quitar videos:</p>
+        <input type="password" id="adminPassInput" class="modal-input" placeholder="Contraseña" />
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="reel-btn" onclick="closeAdminModal()">Cancelar</button>
+          <button class="reel-btn" style="background:var(--cyan); color:#000;" onclick="verifyAdmin()">Entrar</button>
+        </div>
+      </div>
+
+      <div id="adminPanelStep" style="display:none;">
+        <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:10px;">Agrega un video (.mp4) desde tu repositorio o sube uno desde tu dispositivo:</p>
+        <input type="text" id="videoTitleInput" class="modal-input" placeholder="Título del comercial (ej. KonekShop en acción)" />
+        <input type="text" id="videoUrlInput" class="modal-input" placeholder="Ruta o URL .mp4 (ej. videos/comercial1.mp4)" />
+        <input type="file" id="videoFileInput" accept="video/*" class="modal-input" />
+        <button class="reel-btn" style="width:100%; background:var(--cyan); color:#000; margin-bottom:16px;" onclick="addVideoItem()">➕ Agregar Comercial</button>
+
+        <div id="videoListContainer" style="max-height:180px; overflow-y:auto; margin-bottom:14px;"></div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="reel-btn" onclick="closeAdminModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const WHATSAPP_PHONE = "525585547950";
-    const ADMIN_PASS = "konek2026";
-    const STORAGE_KEY_VIDEOS = "konek_commercials_v1";
-    const COUNTER_NAMESPACE = "konekprint-stack-portal";
-    const COUNTER_KEY = "visitas-totales";
-
-    const DEFAULT_COMMERCIALS = [];
-
-    let commercials = [];
-    let currentVideoId = null;
-    let adminUnlocked = false;
-    let totalVisitsCache = null;
+    const WHATSAPP_NUM = "5215585547950";
 
     const PRODUCTS = [
       {
-        id: "konektag",
-        name: "KonekTag",
-        icon: "🏷️",
-        badge: "Hardware NFC + QR",
-        hasWebDemo: false,
-        demoUrl: "",
-        shortDesc: "Llaveros, etiquetas y tarjetas inteligentes personalizadas con chip NFC y código QR de respaldo.",
-        fullDesc: "Dispositivos físicos fabricados a la medida con tecnología NFC de lectura instantánea y código QR grabado, programados para abrir al instante tu contacto, redes sociales, menú, ubicación o cualquier plataforma KONEK.",
-        highlights: [
-          "Chip NFC de alta velocidad + QR de respaldo",
-          "Compatible con iPhone y Android sin instalar apps",
-          "Personalizado con logotipo, nombre o diseño único"
-        ],
+        id: "konekshop",
+        category: "digital",
+        name: "KonekShop",
+        icon: "🛍️",
+        badge: "Plataforma Web",
+        tagline: "Tu tienda y catálogo digital autoadministrable sin rentas mensuales",
+        shortDesc: "Olvídate de mandar 20 fotos sueltas por WhatsApp. Sube productos desde tu celular, actualiza precios y recibe pedidos directos a tu chat.",
+        plusHighlight: "Plus: Llévalo en paquete con llaveros KonekTag para tu mostrador o llaves.",
+        demoUrl: "https://konekprint-stack.github.io/KonekShop/",
         features: [
-          "Fabricación en impresión 3D de alta resistencia o tarjetas PVC",
-          "Programación lista para entregar y usar al momento",
-          "Ideal para negocios, creadores, parejas, mascotas y equipos de ventas",
-          "Posibilidad de actualizar el enlace de destino cuando lo necesites"
+          "Catálogo web personalizado con tu logotipo, colores y tipografía.",
+          "Panel administrador en el celular: toma foto, pon precio y publica en segundos.",
+          "Filtros por categoría y buscador instantáneo para tus clientes.",
+          "Botón de pedido directo a tu WhatsApp con el producto seleccionado.",
+          "Pago único: sin mensualidades ni comisiones por venta."
         ],
-        useCases: [
-          "Tarjetas de presentación digitales para ejecutivos y vendedores",
-          "Llaveros inteligentes para reseñas en Google y redes sociales",
-          "Placas identificadoras con datos de contacto de emergencia",
-          "Accesorios promocionales interactivos para marcas y eventos"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa cotizar KonekTag (llaveros/tarjetas NFC)."
+        soloOption: "Incluye tu tienda digital configurada, enlace directo y código QR en alta resolución listo para imprimir en tus empaques o redes.",
+        packOption: "Paquete Pro (+ KonekTags): Agrega 2, 4 o 6 llaveros físicos KonekTag personalizados y programados para que tus clientes entren con un solo toque."
       },
       {
         id: "konekpay",
+        category: "digital",
         name: "KonekPay",
-        icon: "💳",
-        badge: "Cobros sin Comisiones",
-        hasWebDemo: true,
+        icon: "💸",
+        badge: "Plataforma Web",
+        tagline: "Portal de cobro rápido en 1 clic y con 0% comisiones",
+        shortDesc: "Deja de dictar los 18 dígitos de tu CLABE o regalar comisiones de terminal. Tus clientes copian tus datos y te envían comprobante al instante.",
+        plusHighlight: "Plus: Agrega llaveros KonekTag para cobrar en mostrador o entregas a domicilio.",
         demoUrl: "https://konekprint-stack.github.io/KonekPay/",
-        shortDesc: "Página de cobro instantáneo por transferencia con 0% de comisiones al acercar tu KonekTag.",
-        fullDesc: "Muestra tus datos bancarios, CLABE interbancaria con botón de copiado en un toque y concepto de pago desde una interfaz limpia y segura, sin depender de terminales costosas ni comisiones por venta.",
-        highlights: [
-          "0% comisiones por transacción",
-          "Copiado rápido de CLABE y tarjeta con un clic",
-          "Ideal para mostradores, entregas y cobros móviles"
-        ],
         features: [
-          "Interfaz optimizada para abrirse en menos de 1 segundo en celular",
-          "Botones de copiado directo para evitar errores al dictar números",
-          "Personalizada con el nombre y logotipo de tu negocio",
-          "Funciona con cualquier banco y billetera móvil en México"
+          "Botón para copiar tu CLABE interbancaria o tarjeta en 1 clic sin errores de dedo.",
+          "Botón directo para enviarte el comprobante de pago a tu WhatsApp.",
+          "Integración opcional con enlaces de Mercado Pago o PayPal.",
+          "Personalizado con el logotipo y colores de tu negocio.",
+          "Cero rentas mensuales y 0% comisiones en transferencias."
         ],
-        useCases: [
-          "Locales comerciales, barberías, cafeterías y consultorios",
-          "Repartidores y entregas contra pago por transferencia",
-          "Profesionistas independientes y prestadores de servicios",
-          "Eventos, bazares y puntos de venta móviles"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa información sobre KonekPay."
-      },
-      {
-        id: "konekshop",
-        name: "KonekShop",
-        icon: "🛍️",
-        badge: "Catálogo Web Autoadministrable",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KonekShop/",
-        shortDesc: "Catálogo digital interactivo donde tus clientes exploran productos y piden directo a tu WhatsApp.",
-        fullDesc: "Tu tienda y catálogo en línea sin rentas mensuales elevadas. Permite filtrar por categorías, buscar artículos en tiempo real, recibir pedidos directos por WhatsApp y administrar precios y fotos desde tu celular.",
-        highlights: [
-          "Pedidos directos a tu WhatsApp sin intermediarios",
-          "Panel de administración para subir fotos y editar precios",
-          "Buscador y filtros automáticos por categoría"
-        ],
-        features: [
-          "Diseño adaptado a celular y computadora con los colores de tu marca",
-          "Gestión sencilla de inventario, precios y descripciones",
-          "Acceso instantáneo desde un KonekTag en tu local o empaques",
-          "Sin comisiones por cada venta realizada"
-        ],
-        useCases: [
-          "Tiendas de ropa, calzado, accesorios y regalos",
-          "Restaurantes, cafeterías y menús digitales con pedido",
-          "Distribuidores y catálogos de ventas por WhatsApp",
-          "Emprendedores que buscan vender sin plataformas complejas"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa contratar KonekShop para mi negocio."
-      },
-      {
-        id: "konekevent",
-        name: "KonekEvent",
-        icon: "💌",
-        badge: "Invitaciones Web Interactivas",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KonekEvent/",
-        shortDesc: "Invitaciones digitales elegantes con cuenta regresiva, mapas GPS, mesa de regalos y confirmación.",
-        fullDesc: "Invitaciones web interactivas diseñadas a la medida para bodas, XV años, bautizos y eventos corporativos. Incluye ubicación con enlace directo a Google Maps, itinerario, código de vestimenta y confirmación por WhatsApp.",
-        highlights: [
-          "Cuenta regresiva en tiempo real y música opcional",
-          "Botones directos a Google Maps y confirmación RSVP",
-          "Diseño personalizado según la temática del evento"
-        ],
-        features: [
-          "Secciones independientes para ceremonia, recepción e itinerario",
-          "Integración con mesa de regalos, lluvia de sobres y hospedaje",
-          "Pase digital y enlace fácil de compartir por WhatsApp",
-          "Compatible con todos los teléfonos sin descargar archivos pesados"
-        ],
-        useCases: [
-          "Bodas, XV años, bautizos y primeras comuniones",
-          "Aniversarios, graduaciones y fiestas privadas",
-          "Eventos empresariales, inauguraciones y lanzamientos",
-          "Invitaciones físicas con chip NFC integrado"
-        ],
-        waText: "Hola KONEK Print & Tech, quiero cotizar una invitación web con KonekEvent."
-      },
-      {
-        id: "konekparty",
-        name: "KonekParty",
-        icon: "📸",
-        badge: "Galería en Vivo del Evento",
-        hasWebDemo: true,
-        demoUrl: "https://konekprint-stack.github.io/KokenParty/XVPamela/index.html?token=XVPamela",
-        shortDesc: "Álbum colaborativo en vivo donde tus invitados suben fotos con marco personalizado al instante.",
-        fullDesc: "Convierte cada celular de tus invitados en una cámara oficial del evento. Al tocar el llavero KonekTag o escanear el QR en las mesas, suben sus fotos y dedicatorias que se enmarcan automáticamente y se proyectan en vivo.",
-        highlights: [
-          "Subida de fotos sin instalar apps ni iniciar sesión",
-          "Marco conmemorativo automático en cada fotografía",
-          "Respaldo en alta calidad en la nube del anfitrión"
-        ],
-        features: [
-          "Funciona directo en el navegador del celular de cualquier invitado",
-          "Modo pantalla para proyectar los recuerdos en tiempo real en el salón",
-          "Almacenamiento organizado con copia original y postal enmarcada",
-          "Llaveros o centros de mesa NFC personalizados para el evento"
-        ],
-        useCases: [
-          "Bodas y XV años con proyección en pantallas del salón",
-          "Fiestas temáticas, cumpleaños y graduaciones",
-          "Activaciones de marca y eventos corporativos",
-          "Recuerdos colaborativos listos para descargar al día siguiente"
-        ],
-        waText: "Hola KONEK Print & Tech, me interesa contratar KonekParty para mi evento."
+        soloOption: "Incluye tu tarjeta web de cobro activa, enlace directo para compartir por WhatsApp y código QR imprimible.",
+        packOption: "Paquete Pro (+ KonekTags): Incluye llaveros físicos KonekTag para llevar en tus llaves o tener en caja y cobrar con un toque."
       },
       {
         id: "konekcard",
+        category: "digital",
         name: "KonekCard",
         icon: "🎁",
-        badge: "Lealtad y Recompensas",
-        hasWebDemo: true,
+        badge: "Plataforma Web",
+        tagline: "Sistema digital de lealtad y recompensas por visitas",
+        shortDesc: "Fideliza a tus clientes sin tarjetas de cartón que se pierden o se rompen. Registra visitas desde tu celular y premia su preferencia.",
+        plusHighlight: "Plus: Entrega llaveros KonekTag VIP a tus clientes frecuentes.",
         demoUrl: "https://konekprint-stack.github.io/KonekCard/demo/index.html",
-        shortDesc: "Tarjetas y llaveros digitales de cliente frecuente para acumular visitas y canjear premios.",
-        fullDesc: "Fideliza a tus clientes sin tarjetas de cartón que se pierden o se rompen. Con cada visita registras sus sellos o puntos de forma segura y el cliente consulta su avance y promociones al instante.",
-        highlights: [
-          "Control digital de sellos, visitas y recompensas",
-          "Elimina tarjetas de papel y aumenta la recompra",
-          "Compatible con llaveros NFC o enlace personal"
-        ],
         features: [
-          "Visualización clara de sellos acumulados y premios disponibles",
-          "Validación protegida para evitar registros falsos",
-          "Personalizada con la identidad gráfica de tu negocio",
-          "Acceso inmediato desde el celular del cliente"
+          "Tarjeta de sellos/visitas 100% digital accesible desde cualquier smartphone.",
+          "Control rápido para sumar visitas y canjear premios desde el celular del negocio.",
+          "Personalizada con tu marca, reglas de recompensa y contacto directo.",
+          "Sin instalar aplicaciones pesadas ni pagar suscripciones mensuales."
         ],
-        useCases: [
-          "Barberías, estéticas, spas y estudios de uñas",
-          "Cafeterías, restaurantes, pizzerías y dark kitchens",
-          "Autolavados, gimnasios y tiendas de conveniencia",
-          "Cualquier negocio que busque clientes recurrentes"
+        soloOption: "Incluye tu sistema web de lealtad configurado con código QR para mostrador y enlace de registro.",
+        packOption: "Paquete Pro (+ KonekTags): Combínalo con llaveros físicos KonekTag para tu mostrador o para regalar a tus clientes VIP."
+      },
+      {
+        id: "konekevent",
+        category: "digital",
+        name: "KonekEvent",
+        icon: "💌",
+        badge: "Plataforma Web",
+        tagline: "Invitaciones web interactivas para bodas, XV años y eventos",
+        shortDesc: "Sorprende a tus invitados con una invitación digital elegante con cuenta regresiva, mapas GPS, pase QR y confirmación directa por WhatsApp.",
+        plusHighlight: "Plus: Evoluciona a KonekVIP sumando llaveros conmemorativos y galería en vivo.",
+        demoUrl: "https://konekprint-stack.github.io/KonekEvent/",
+        features: [
+          "Diseño personalizado con fotos del festejado, colores y temática del evento.",
+          "Cuenta regresiva en tiempo real y botones directos a Google Maps (Iglesia y Salón).",
+          "Itinerario, código de vestimenta, mesa de regalos y pase digital.",
+          "Confirmación de asistencia directa al WhatsApp de los anfitriones."
         ],
-        waText: "Hola KONEK Print & Tech, me interesa implementar KonekCard en mi negocio."
+        soloOption: "Incluye tu invitación web publicada lista para enviarse de forma ilimitada por WhatsApp y redes sociales.",
+        packOption: "Paquete KonekVIP (+ KonekTags): Integra llaveros conmemorativos NFC y acceso directo a la galería colaborativa KonekParty."
+      },
+      {
+        id: "konekparty",
+        category: "digital",
+        name: "KonekParty",
+        icon: "📸",
+        badge: "Plataforma Web + Evento",
+        tagline: "Galería colaborativa en vivo con marco personalizado para tu fiesta",
+        shortDesc: "Reúne todas las fotos que toman tus invitados en un álbum privado en vivo, con marco automático del evento y sin descargar aplicaciones.",
+        plusHighlight: "Plus: Llaveros KonekTag personalizados para mesas o recuerdos de invitados.",
+        demoUrl: "https://konekprint-stack.github.io/KokenParty/XVPamela/index.html?token=XVPamela",
+        features: [
+          "Subida de fotos al instante desde el navegador del celular (sin apps ni registros).",
+          "Marco conmemorativo automático con el nombre y fecha de tu evento en cada foto.",
+          "Modo proyección en vivo para mostrar las fotos en pantallas durante la fiesta.",
+          "Respaldo en alta calidad de todas las fotografías para los anfitriones."
+        ],
+        soloOption: "Incluye la plataforma web de galería en vivo configurada con tu marco personalizado y código QR para mesas.",
+        packOption: "Paquete Fiesta (+ KonekTags): Incluye paquete de llaveros acrílicos KonekTag personalizados como recuerdo físico para mesas o invitados."
+      },
+      {
+        id: "konekestate",
+        category: "digital",
+        name: "KonekEstate",
+        icon: "🏢",
+        badge: "Plataforma Web",
+        tagline: "Portal inmobiliario centralizado con perfil individual por asesor",
+        shortDesc: "Todo el inventario de tu inmobiliaria actualizado en tiempo real, pero abriendo con la foto y el WhatsApp directo de cada vendedor.",
+        plusHighlight: "Plus: Llavero KonekTag individual para cada asesor de tu equipo.",
+        demoUrl: "",
+        features: [
+          "Panel administrativo único para subir, editar o marcar propiedades (Disponible / Vendida).",
+          "Galería carrusel táctil y ficha técnica completa por casa o departamento.",
+          "Encabezado dinámico con logotipo de la agencia + foto y datos de cada asesor.",
+          "Enrutamiento inteligente: los informes van directo al WhatsApp del asesor dueño del enlace."
+        ],
+        soloOption: "Incluye el desarrollo web inmobiliario configurado con enlaces individuales para tu equipo de ventas.",
+        packOption: "Paquete Equipo (+ KonekTags): Llaveros físicos personalizados con el logo de la inmobiliaria y el enlace único de cada asesor."
+      },
+      {
+        id: "konektag",
+        category: "physical",
+        name: "KonekTag",
+        icon: "🔑",
+        badge: "Línea Física NFC + QR",
+        tagline: "Llaveros inteligentes personalizados de acceso inmediato",
+        shortDesc: "Lleva tu WhatsApp, redes sociales, ubicación o canción favorita colgados en tus llaves. Acerca el celular y conecta en 1 segundo.",
+        plusHighlight: "Chip NFC de alta velocidad + Código QR impreso al reverso.",
+        demoUrl: "",
+        features: [
+          "Acrílico resistente personalizado con tu logotipo, diseño o fotografía.",
+          "Doble compatibilidad: toque NFC sin contacto + respaldo QR universal.",
+          "100% compatible con iPhone y Android sin instalar aplicaciones.",
+          "Ideal para tarjetas de presentación eternas, creadores de contenido y regalos."
+        ],
+        soloOption: "Disponible desde 1 pieza personalizada con su tarjeta instructiva y empaque individual.",
+        packOption: "Combos para Negocios y Parejas: Paquetes de 2 o más llaveros personalizados con precio preferencial."
+      },
+      {
+        id: "konekpet",
+        category: "physical",
+        name: "KonekPet",
+        icon: "🐾",
+        badge: "Línea Física NFC + QR",
+        tagline: "Placas inteligentes de rescate para mascotas",
+        shortDesc: "Protege a tu perrito o gatito. Si se llega a extraviar, quien lo encuentre acerca su celular y abre tu WhatsApp para avisarte al instante.",
+        plusHighlight: "Resistente al agua, sin baterías y con contacto inmediato.",
+        demoUrl: "",
+        features: [
+          "Contacto directo al WhatsApp o teléfono del dueño en 1 segundo.",
+          "Chip NFC + código QR de respaldo para lectura en cualquier teléfono.",
+          "Sin baterías, sin recargas y resistente al uso diario.",
+          "Personalizada con el nombre de tu mascota y diseño a elegir."
+        ],
+        soloOption: "Placa inteligente KonekPet configurada con tus datos de contacto y lista para colocar en su collar.",
+        packOption: "Promo 2 Placas: Ideal para proteger a dos mascotas o tener una placa de repuesto."
       }
     ];
 
-    /* ================= CONTADOR GLOBAL DE VISITAS ================= */
-    function trackPageVisit() {
-      const alreadyCounted = sessionStorage.getItem("konek_visit_counted");
-      const endpoint = alreadyCounted
-        ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`
-        : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`;
+    // VIDEOS POR DEFECTO / LOCALSTORAGE
+    const DEFAULT_VIDEOS = [];
+    let videos = JSON.parse(localStorage.getItem("konek_reel_videos") || "null") || DEFAULT_VIDEOS;
+    let currentVideoIdx = 0;
 
-      fetch(endpoint)
-        .then(res => res.json())
-        .then(data => {
-          if (data && typeof data.count === "number") {
-            totalVisitsCache = data.count;
-            sessionStorage.setItem("konek_visit_counted", "1");
-            updateVisitDisplay();
-          }
-        })
-        .catch(() => {
-          totalVisitsCache = "N/D";
-          updateVisitDisplay();
-        });
-    }
-
-    function updateVisitDisplay() {
-      const el = document.getElementById("visitCountDisplay");
-      if (!el) return;
-      if (typeof totalVisitsCache === "number") {
-        el.textContent = totalVisitsCache.toLocaleString("es-MX");
-      } else if (totalVisitsCache) {
-        el.textContent = totalVisitsCache;
-      }
-    }
-
-    /* ================= GESTIÓN DE COMERCIALES ALEATORIOS ================= */
-    function loadCommercials() {
+    function saveVideos() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY_VIDEOS);
-        commercials = saved ? JSON.parse(saved) : [...DEFAULT_COMMERCIALS];
+        localStorage.setItem("konek_reel_videos", JSON.stringify(videos));
       } catch (e) {
-        commercials = [...DEFAULT_COMMERCIALS];
-      }
-      initPlayer();
-    }
-
-    function saveCommercials() {
-      try {
-        localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(commercials));
-      } catch (e) {
-        alert("⚠️ El archivo es muy pesado para guardarse en memoria local. Sube el .mp4 a tu carpeta videos/ en GitHub y agrega su enlace.");
+        alert("El archivo de video es muy pesado para guardarse localmente. Te sugerimos subir el .mp4 a la carpeta videos/ de GitHub y pegar su enlace.");
       }
     }
 
-    function initPlayer() {
-      const player = document.getElementById("commercialPlayer");
-      const emptyBox = document.getElementById("videoEmptyState");
-      const controls = document.getElementById("videoControls");
-      const counter = document.getElementById("videoCounter");
-      const titleEl = document.getElementById("videoTitle");
+    function renderTabs(activeId) {
+      const tabsBar = document.getElementById("tabsBar");
+      const allTabs = [{ id: "home", name: "🏠 Inicio" }, ...PRODUCTS.map(p => ({ id: p.id, name: `${p.icon} ${p.name}` }))];
+      tabsBar.innerHTML = allTabs.map(t => `
+        <button class="tab-btn ${t.id === activeId ? 'active' : ''}" onclick="navigateTo('${t.id}')">
+          ${t.name}
+        </button>
+      `).join("");
+    }
 
-      if (!commercials || commercials.length === 0) {
-        player.style.display = "none";
-        player.removeAttribute("src");
-        emptyBox.style.display = "flex";
-        controls.style.display = "none";
-        counter.textContent = "0 / 0";
-        titleEl.textContent = "Agrega tus comerciales desde ⚙️";
+    function navigateTo(id) {
+      window.location.hash = id === "home" ? "" : id;
+      renderView(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderView(id) {
+      renderTabs(id);
+      const main = document.getElementById("appMain");
+
+      if (!id || id === "home") {
+        const digitalProducts = PRODUCTS.filter(p => p.category === "digital");
+        const physicalProducts = PRODUCTS.filter(p => p.category === "physical");
+
+        main.innerHTML = `
+          <!-- HERO -->
+          <section class="hero">
+            <div class="hero-badge">⚡ SOLUCIONES DIGITALES + HARDWARE INTELIGENTE</div>
+            <h1>Digitaliza tu negocio y conéctalo <span>a un solo toque</span></h1>
+            <p>
+              Desarrollamos plataformas web listas para usar <strong>sin rentas mensuales</strong> (tiendas, cobros, lealtad e invitaciones) y las potenciamos con paquetes de llaveros inteligentes <strong>KonekTag</strong> para que tus clientes accedan al instante.
+            </p>
+            <div class="hero-pills">
+              <div class="hero-pill">💻 <strong>100% Web:</strong> Funciona con link y QR</div>
+              <div class="hero-pill">🔑 <strong>Plus Físico:</strong> Paquetes con KonekTags</div>
+              <div class="hero-pill">💸 <strong>Pago Único:</strong> Cero mensualidades</div>
+            </div>
+          </section>
+
+          <!-- REPRODUCTOR DE COMERCIALES (SI HAY VIDEOS CARGADOS) -->
+          ${videos.length > 0 ? `
+          <section class="reel-section">
+            <div class="reel-header">
+              <span>🎬 KONEK en Acción</span>
+              <span id="reelTitle" style="color:var(--text-muted); font-weight:500;"></span>
+            </div>
+            <div class="reel-frame">
+              <video id="reelPlayer" autoplay muted playsinline></video>
+            </div>
+            <div class="reel-controls">
+              <button class="reel-btn" onclick="toggleMute()">🔊 Audio</button>
+              <button class="reel-btn" onclick="nextRandomVideo()">Siguiente ⏭️</button>
+            </div>
+          </section>
+          ` : ''}
+
+          <!-- BLOQUE 1: DESARROLLOS DIGITALES (PROTAGONISTAS) -->
+          <section>
+            <div class="section-head">
+              <span class="section-tag">Nuestros Desarrollos Principales</span>
+              <h2>Plataformas Web Listas para tu Negocio o Evento</h2>
+              <p>Todos nuestros sistemas funcionan desde cualquier celular mediante enlace directo o código QR, y puedes adquirirlos solos o en paquete con llaveros KonekTag.</p>
+            </div>
+
+            <div class="products-grid">
+              ${digitalProducts.map(p => `
+                <article class="product-card" onclick="navigateTo('${p.id}')">
+                  <div>
+                    <div class="card-top">
+                      <div class="card-icon">${p.icon}</div>
+                      <span class="card-badge">${p.badge}</span>
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p>${p.shortDesc}</p>
+                  </div>
+                  <div>
+                    <div class="plus-tag-box">
+                      <span>🔑</span>
+                      <span>${p.plusHighlight}</span>
+                    </div>
+                    <div class="card-cta">
+                      <span>Explorar solución y demo</span>
+                      <span>→</span>
+                    </div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- BLOQUE EXPLICATIVO: MODELO DIGITAL + PLUS LLAVEROS -->
+          <section class="plus-banner">
+            <div>
+              <span class="section-tag">Elige cómo implementarlo</span>
+              <h2>Tu sistema web solo, o con el toque físico de KonekTag</h2>
+              <p>
+                No dependas de que todos tus clientes conozcan la tecnología NFC: todos nuestros desarrollos incluyen su <strong>enlace web y código QR</strong> para funcionar en el 100% de los teléfonos. Y si quieres destacar en mostrador o en la calle, súmale un <strong>Paquete de Llaveros KonekTag</strong> ya programados.
+              </p>
+            </div>
+            <div class="tier-cards">
+              <div class="tier-item">
+                <strong>1. Modalidad Solo Digital</strong>
+                <span>Tu plataforma web configurada con tu marca + enlace directo + código QR en alta resolución listo para imprimir.</span>
+              </div>
+              <div class="tier-item featured">
+                <strong>2. Paquete Pro (+ Llaveros KonekTag) ⭐</strong>
+                <span>Tu plataforma web completa + 2, 4 o más llaveros físicos KonekTag personalizados para ti, tu mostrador o tu equipo.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- BLOQUE 2: LÍNEA FÍSICA INDEPENDIENTE -->
+          <section>
+            <div class="section-head">
+              <span class="section-tag">Línea Física Independiente</span>
+              <h2>Llaveros y Placas Inteligentes (NFC + QR)</h2>
+              <p>Productos físicos listos para conectar tus redes, contacto directo o proteger a tu mascota sin necesidad de plataforma web.</p>
+            </div>
+
+            <div class="products-grid" style="margin-bottom:0;">
+              ${physicalProducts.map(p => `
+                <article class="product-card" onclick="navigateTo('${p.id}')">
+                  <div>
+                    <div class="card-top">
+                      <div class="card-icon">${p.icon}</div>
+                      <span class="card-badge hardware">${p.badge}</span>
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p>${p.shortDesc}</p>
+                  </div>
+                  <div>
+                    <div class="plus-tag-box">
+                      <span>⚡</span>
+                      <span>${p.plusHighlight}</span>
+                    </div>
+                    <div class="card-cta">
+                      <span>Ver detalles y opciones</span>
+                      <span>→</span>
+                    </div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `;
+
+        if (videos.length > 0) {
+          initReelPlayer();
+        }
         return;
       }
 
-      emptyBox.style.display = "none";
-      player.style.display = "block";
-      controls.style.display = "flex";
-
-      player.onended = () => playNextRandomVideo();
-      player.onerror = () => {
-        if (commercials.length > 1) playNextRandomVideo();
-      };
-
-      playNextRandomVideo();
-    }
-
-    function playNextRandomVideo() {
-      if (!commercials || commercials.length === 0) return;
-
-      let candidates = commercials;
-      if (commercials.length > 1 && currentVideoId) {
-        candidates = commercials.filter(v => v.id !== currentVideoId);
+      // VISTA INDIVIDUAL DE PRODUCTO
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) {
+        navigateTo("home");
+        return;
       }
 
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      currentVideoId = chosen.id;
+      const waMsg = encodeURIComponent(`Hola KONEK Print & Tech, me interesa cotizar *${product.name}* (me gustaría información de la versión ${product.category === 'digital' ? 'Digital y del Paquete con KonekTags' : 'personalizada'}).`);
 
-      const idx = commercials.findIndex(v => v.id === chosen.id) + 1;
-      document.getElementById("videoCounter").textContent = `${idx} / ${commercials.length}`;
-      document.getElementById("videoTitle").textContent = chosen.title || "Comercial KONEK";
+      main.innerHTML = `
+        <div class="detail-view">
+          <button class="back-btn" onclick="navigateTo('home')">← Volver al catálogo</button>
 
-      const player = document.getElementById("commercialPlayer");
-      player.src = chosen.src;
+          <div class="detail-card">
+            <div class="detail-header">
+              <div class="detail-icon">${product.icon}</div>
+              <div class="detail-title">
+                <span class="card-badge ${product.category === 'physical' ? 'hardware' : ''}" style="display:inline-block; margin-bottom:8px;">
+                  ${product.badge}
+                </span>
+                <h1>${product.name}</h1>
+                <div class="detail-subtitle">${product.tagline}</div>
+              </div>
+            </div>
+
+            <p class="detail-desc">${product.shortDesc}</p>
+
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h3>✨ ¿Qué incluye y cómo funciona?</h3>
+                <ul class="feature-list">
+                  ${product.features.map(f => `<li>${f}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="detail-box">
+                <h3>📦 Modalidades de Contratación</h3>
+                <div class="package-option">
+                  <strong>${product.category === 'digital' ? '💻 Opción A: Solo Desarrollo Web' : '🔑 Opción A: Pieza Individual'}</strong>
+                  <p>${product.soloOption}</p>
+                </div>
+                <div class="package-option pro">
+                  <strong>${product.category === 'digital' ? '🚀 Opción B: Paquete Pro (+ Llaveros KonekTag)' : '🎁 Opción B: Paquete / Combo'}</strong>
+                  <p>${product.packOption}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-actions">
+              ${product.demoUrl ? `
+                <a href="${product.demoUrl}" target="_blank" rel="noopener" class="btn-primary-demo">
+                  🚀 Probar Demo en Vivo
+                </a>
+              ` : ''}
+              <a href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener" class="btn-secondary-wa">
+                💬 Cotizar ${product.name} por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // REPRODUCTOR ALEATORIO DE COMERCIALES
+    function initReelPlayer() {
+      const player = document.getElementById("reelPlayer");
+      if (!player || videos.length === 0) return;
+      currentVideoIdx = Math.floor(Math.random() * videos.length);
+      playVideoAt(currentVideoIdx);
+      player.onended = () => nextRandomVideo();
+    }
+
+    function playVideoAt(idx) {
+      const player = document.getElementById("reelPlayer");
+      const titleEl = document.getElementById("reelTitle");
+      if (!player || !videos[idx]) return;
+      player.src = videos[idx].src;
+      if (titleEl) titleEl.textContent = videos[idx].title || "";
       player.play().catch(() => {});
     }
 
-    function toggleMuteVideo() {
-      const player = document.getElementById("commercialPlayer");
-      const btn = document.getElementById("btnToggleMute");
-      player.muted = !player.muted;
-      btn.textContent = player.muted ? "🔇 Activar audio" : "🔊 Silenciar";
+    function nextRandomVideo() {
+      if (videos.length === 0) return;
+      if (videos.length === 1) {
+        playVideoAt(0);
+        return;
+      }
+      let next;
+      do {
+        next = Math.floor(Math.random() * videos.length);
+      } while (next === currentVideoIdx);
+      currentVideoIdx = next;
+      playVideoAt(currentVideoIdx);
     }
 
+    function toggleMute() {
+      const player = document.getElementById("reelPlayer");
+      if (player) player.muted = !player.muted;
+    }
+
+    // GESTOR ADMIN
     function openAdminModal() {
       document.getElementById("adminModal").classList.add("open");
-      if (adminUnlocked) {
-        document.getElementById("adminLoginPanel").style.display = "none";
-        document.getElementById("adminEditorPanel").style.display = "block";
-        updateVisitDisplay();
-        renderAdminVideoList();
-      } else {
-        document.getElementById("adminLoginPanel").style.display = "block";
-        document.getElementById("adminEditorPanel").style.display = "none";
-        document.getElementById("adminPassInput").value = "";
-      }
     }
 
     function closeAdminModal() {
       document.getElementById("adminModal").classList.remove("open");
     }
 
-    function verifyAdminPass() {
-      const val = document.getElementById("adminPassInput").value.trim();
-      if (val === ADMIN_PASS) {
-        adminUnlocked = true;
-        document.getElementById("adminLoginPanel").style.display = "none";
-        document.getElementById("adminEditorPanel").style.display = "block";
-        updateVisitDisplay();
+    function verifyAdmin() {
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === "konek2026") {
+        document.getElementById("adminLoginStep").style.display = "none";
+        document.getElementById("adminPanelStep").style.display = "block";
         renderAdminVideoList();
       } else {
         alert("Contraseña incorrecta");
       }
     }
 
-    function addCommercial() {
-      const titleInput = document.getElementById("newVideoTitle");
-      const fileInput = document.getElementById("newVideoFile");
-      const urlInput = document.getElementById("newVideoUrl");
+    function renderAdminVideoList() {
+      const container = document.getElementById("videoListContainer");
+      if (videos.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.82rem;">No hay comerciales cargados aún.</p>`;
+        return;
+      }
+      container.innerHTML = videos.map((v, i) => `
+        <div class="video-item-row">
+          <span>${v.title || 'Comercial ' + (i + 1)}</span>
+          <button class="reel-btn" style="padding:4px 8px; color:#f87171;" onclick="deleteVideo(${i})">🗑️</button>
+        </div>
+      `).join("");
+    }
 
-      const title = titleInput.value.trim() || "Comercial KONEK Print & Tech";
-      const file = fileInput.files && fileInput.files[0];
-      const manualUrl = urlInput.value.trim();
+    function addVideoItem() {
+      const title = document.getElementById("videoTitleInput").value.trim() || "Comercial KONEK";
+      const url = document.getElementById("videoUrlInput").value.trim();
+      const fileInput = document.getElementById("videoFileInput");
 
-      if (file) {
+      if (url) {
+        videos.push({ title, src: url });
+        saveVideos();
+        renderAdminVideoList();
+        document.getElementById("videoTitleInput").value = "";
+        document.getElementById("videoUrlInput").value = "";
+        renderView("home");
+      } else if (fileInput.files && fileInput.files[0]) {
         const reader = new FileReader();
         reader.onload = function(e) {
-          commercials.push({
-            id: "vid_" + Date.now(),
-            title: title,
-            src: e.target.result
-          });
-          saveCommercials();
-          titleInput.value = "";
-          fileInput.value = "";
-          urlInput.value = "";
+          videos.push({ title, src: e.target.result });
+          saveVideos();
           renderAdminVideoList();
-          initPlayer();
+          document.getElementById("videoTitleInput").value = "";
+          fileInput.value = "";
+          renderView("home");
         };
-        reader.readAsDataURL(file);
-        return;
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        alert("Escribe una ruta/URL o selecciona un archivo de video.");
       }
-
-      if (manualUrl) {
-        commercials.push({
-          id: "vid_" + Date.now(),
-          title: title,
-          src: manualUrl
-        });
-        saveCommercials();
-        titleInput.value = "";
-        urlInput.value = "";
-        renderAdminVideoList();
-        initPlayer();
-        return;
-      }
-
-      alert("Selecciona un archivo de video o escribe el enlace/ruta del comercial.");
     }
 
-    function deleteCommercial(id) {
-      commercials = commercials.filter(v => v.id !== id);
-      if (currentVideoId === id) currentVideoId = null;
-      saveCommercials();
+    function deleteVideo(idx) {
+      videos.splice(idx, 1);
+      saveVideos();
       renderAdminVideoList();
-      initPlayer();
+      renderView("home");
     }
 
-    function renderAdminVideoList() {
-      const listEl = document.getElementById("adminVideoList");
-      if (commercials.length === 0) {
-        listEl.innerHTML = `<p style="font-size:0.84rem; color:#94a3b8; text-align:center;">No hay comerciales agregados aún.</p>`;
-        return;
-      }
+    // INICIALIZAR RUTA
+    window.addEventListener("hashchange", () => {
+      const hash = window.location.hash.replace("#", "");
+      renderView(hash || "home");
+    });
 
-      listEl.innerHTML = commercials.map((v, i) => `
-        <div class="video-admin-item">
-          <div class="video-admin-info">
-            <strong>${i + 1}. ${v.title}</strong>
-            <small>${v.src.startsWith("data:") ? "Archivo local cargado" : v.src}</small>
-          </div>
-          <button type="button" class="btn-del-video" onclick="deleteCommercial('${v.id}')">🗑️ Borrar</button>
-        </div>
-      `).join("");
-    }
-
-    /* ================= NAVEGACIÓN DE PRODUCTOS ================= */
-    function setActiveTab(tabKey) {
-      document.querySelectorAll("#topTabs .tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
-      });
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById("productsGrid");
-      if (!grid) return;
-      grid.innerHTML = PRODUCTS.map(product => `
-        <article class="product-card" onclick="openProduct('${product.id}')">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">${product.icon}</div>
-              <span class="card-tag ${product.hasWebDemo ? 'live' : ''}">
-                ${product.badge}
-              </span>
-            </div>
-            <h3>${product.name}</h3>
-            <p>${product.shortDesc}</p>
-            <ul class="card-highlights">
-              ${product.highlights.map(item => `<li>${item}</li>`).join("")}
-            </ul>
-          </div>
-          <div class="card-cta">
-            ${product.hasWebDemo ? "Ver ficha y demo en vivo →" : "Ver ficha y cotizar →"}
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function openProduct(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-
-      setActiveTab(productId);
-      const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(product.waText)}`;
-
-      const primaryActionHtml = product.hasWebDemo
-        ? `<a href="${product.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-             🚀 Abrir Demo en Vivo
-           </a>`
-        : `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-             💬 Cotizar ${product.name}
-           </a>`;
-
-      const secondaryActionHtml = product.hasWebDemo
-        ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-             💬 Cotizar este producto
-           </a>`
-        : "";
-
-      const detailContainer = document.getElementById("detailContent");
-      detailContainer.innerHTML = `
-        <div class="detail-header">
-          <div class="detail-icon">${product.icon}</div>
-          <div class="detail-title-group">
-            <span class="detail-badge">${product.badge}</span>
-            <h1>${product.name}</h1>
-            <p>${product.fullDesc}</p>
-          </div>
-        </div>
-
-        <div class="detail-actions">
-          ${primaryActionHtml}
-          ${secondaryActionHtml}
-        </div>
-
-        <div class="detail-grid">
-          <div class="detail-section">
-            <h3>⚡ Características Principales</h3>
-            <ul class="detail-list">
-              ${product.features.map(f => `<li>${f}</li>`).join("")}
-            </ul>
-          </div>
-
-          <div class="detail-section">
-            <h3>🎯 Ideal Para</h3>
-            <ul class="detail-list">
-              ${product.useCases.map(u => `<li>${u}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("homeView").style.display = "none";
-      const detailView = document.getElementById("detailView");
-      detailView.classList.add("active");
-
-      try {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (e) {
-        window.scrollTo(0, 0);
-      }
-    }
-
-    function showHome() {
-      setActiveTab("home");
-      const detailView = document.getElementById("detailView");
-      detailView.classList.remove("active");
-      document.getElementById("homeView").style.display = "block";
-
-      try {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (e) {
-        window.scrollTo(0, 0);
-      }
-    }
-
-    function initApp() {
-      renderCatalog();
-      loadCommercials();
-      trackPageVisit();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+    const initialHash = window.location.hash.replace("#", "");
+    renderView(initialHash || "home");
   </script>
 </body>
 </html>
