@@ -17,7 +17,6 @@
       --cyan: #22d3ee;
       --blue: #3b82f6;
       --emerald: #10b981;
-      --amber: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --gradient-brand: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
@@ -308,12 +307,6 @@
       object-fit: cover;
     }
 
-    .reel-placeholder {
-      text-align: center;
-      padding: 24px;
-      color: var(--text-muted);
-    }
-
     .reel-controls {
       display: flex;
       justify-content: space-between;
@@ -367,7 +360,7 @@
     /* CARDS GRID */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 22px;
       margin-bottom: 54px;
     }
@@ -807,8 +800,10 @@
       background: var(--bg-card);
       border: 1px solid var(--border-bright);
       border-radius: 20px;
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 24px;
     }
 
@@ -861,7 +856,7 @@
         <a href="https://wa.me/5215585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20vi%20su%20portafolio%20y%20me%20interesa%20cotizar%20una%20soluci%C3%B3n" target="_blank" rel="noopener" class="btn-wa-top">
           📲 WhatsApp
         </a>
-        <button class="btn-admin-gear" onclick="openAdminModal()" title="Gestionar Comerciales">⚙️</button>
+        <button class="btn-admin-gear" onclick="openAdminModal()" title="Panel de Administración">⚙️</button>
       </div>
     </div>
 
@@ -891,13 +886,13 @@
     </div>
   </footer>
 
-  <!-- MODAL GESTOR DE COMERCIALES -->
+  <!-- MODAL ADMIN: ESTADÍSTICAS + COMERCIALES -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-box">
-      <h3>🎬 Gestor de Comerciales en Portada</h3>
+      <h3>⚙️ Panel de Control KONEK</h3>
       <div id="adminLoginStep">
-        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">Ingresa tu clave de administrador para subir o quitar videos:</p>
-        <input type="password" id="adminPassInput" class="modal-input" placeholder="Contraseña" />
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">Ingresa tu clave de administrador para ver estadísticas y gestionar videos:</p>
+        <input type="password" id="adminPassInput" class="modal-input" placeholder="Contraseña" onkeyup="if(event.key==='Enter') verifyAdmin()" />
         <div style="display:flex; gap:8px; justify-content:flex-end;">
           <button class="reel-btn" onclick="closeAdminModal()">Cancelar</button>
           <button class="reel-btn" style="background:var(--cyan); color:#000;" onclick="verifyAdmin()">Entrar</button>
@@ -905,13 +900,26 @@
       </div>
 
       <div id="adminPanelStep" style="display:none;">
-        <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:10px;">Agrega un video (.mp4) desde tu repositorio o sube uno desde tu dispositivo:</p>
+        <!-- SECCIÓN DE ESTADÍSTICAS DE TRÁFICO -->
+        <div style="background: rgba(7, 11, 20, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:var(--cyan); font-size:0.92rem;">📊 Estadísticas de Tráfico</strong>
+            <button class="reel-btn" style="padding:4px 10px; font-size:0.76rem;" onclick="loadAnalytics()">🔄 Actualizar</button>
+          </div>
+          <div id="analyticsContainer" style="font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">
+            Cargando métricas...
+          </div>
+        </div>
+
+        <!-- SECCIÓN GESTOR DE COMERCIALES -->
+        <h4 style="color:#fff; font-size:0.95rem; margin-bottom:8px;">🎬 Comerciales en Portada</h4>
+        <p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:10px;">Agrega un video (.mp4) desde tu repositorio o sube uno desde tu dispositivo:</p>
         <input type="text" id="videoTitleInput" class="modal-input" placeholder="Título del comercial (ej. KonekShop en acción)" />
         <input type="text" id="videoUrlInput" class="modal-input" placeholder="Ruta o URL .mp4 (ej. videos/comercial1.mp4)" />
         <input type="file" id="videoFileInput" accept="video/*" class="modal-input" />
-        <button class="reel-btn" style="width:100%; background:var(--cyan); color:#000; margin-bottom:16px;" onclick="addVideoItem()">➕ Agregar Comercial</button>
+        <button class="reel-btn" style="width:100%; background:var(--cyan); color:#000; margin-bottom:14px;" onclick="addVideoItem()">➕ Agregar Comercial</button>
 
-        <div id="videoListContainer" style="max-height:180px; overflow-y:auto; margin-bottom:14px;"></div>
+        <div id="videoListContainer" style="max-height:150px; overflow-y:auto; margin-bottom:14px;"></div>
 
         <div style="display:flex; justify-content:flex-end;">
           <button class="reel-btn" onclick="closeAdminModal()">Cerrar</button>
@@ -922,6 +930,14 @@
 
   <script>
     const WHATSAPP_NUM = "5215585547950";
+    const ANALYTICS_NAMESPACE = "konekprint_analytics_2026";
+
+    // REGISTRO SILENCIOSO DE VISITA A PORTADA PRINCIPAL (1 vez por sesión)
+    (function trackHomeVisit() {
+      if (sessionStorage.getItem("counted_konek_home")) return;
+      sessionStorage.setItem("counted_konek_home", "1");
+      fetch(`https://api.counterapi.dev/v1/${ANALYTICS_NAMESPACE}/konek_home_total/up`).catch(() => {});
+    })();
 
     const PRODUCTS = [
       {
@@ -943,26 +959,6 @@
         ],
         soloOption: "Incluye tu tienda digital configurada, enlace directo y código QR en alta resolución listo para imprimir en tus empaques o redes.",
         packOption: "Paquete Pro (+ KonekTags): Agrega 2, 4 o 6 llaveros físicos KonekTag personalizados y programados para que tus clientes entren con un solo toque."
-      },
-      {
-        id: "konekpay",
-        category: "digital",
-        name: "KonekPay",
-        icon: "💸",
-        badge: "Plataforma Web",
-        tagline: "Portal de cobro rápido en 1 clic y con 0% comisiones",
-        shortDesc: "Deja de dictar los 18 dígitos de tu CLABE o regalar comisiones de terminal. Tus clientes copian tus datos y te envían comprobante al instante.",
-        plusHighlight: "Plus: Agrega llaveros KonekTag para cobrar en mostrador o entregas a domicilio.",
-        demoUrl: "https://konekprint-stack.github.io/KonekPay/",
-        features: [
-          "Botón para copiar tu CLABE interbancaria o tarjeta en 1 clic sin errores de dedo.",
-          "Botón directo para enviarte el comprobante de pago a tu WhatsApp.",
-          "Integración opcional con enlaces de Mercado Pago o PayPal.",
-          "Personalizado con el logotipo y colores de tu negocio.",
-          "Cero rentas mensuales y 0% comisiones en transferencias."
-        ],
-        soloOption: "Incluye tu tarjeta web de cobro activa, enlace directo para compartir por WhatsApp y código QR imprimible.",
-        packOption: "Paquete Pro (+ KonekTags): Incluye llaveros físicos KonekTag para llevar en tus llaves o tener en caja y cobrar con un toque."
       },
       {
         id: "konekcard",
@@ -1022,30 +1018,11 @@
         packOption: "Paquete Fiesta (+ KonekTags): Incluye paquete de llaveros acrílicos KonekTag personalizados como recuerdo físico para mesas o invitados."
       },
       {
-        id: "konekestate",
-        category: "digital",
-        name: "KonekEstate",
-        icon: "🏢",
-        badge: "Plataforma Web",
-        tagline: "Portal inmobiliario centralizado con perfil individual por asesor",
-        shortDesc: "Todo el inventario de tu inmobiliaria actualizado en tiempo real, pero abriendo con la foto y el WhatsApp directo de cada vendedor.",
-        plusHighlight: "Plus: Llavero KonekTag individual para cada asesor de tu equipo.",
-        demoUrl: "",
-        features: [
-          "Panel administrativo único para subir, editar o marcar propiedades (Disponible / Vendida).",
-          "Galería carrusel táctil y ficha técnica completa por casa o departamento.",
-          "Encabezado dinámico con logotipo de la agencia + foto y datos de cada asesor.",
-          "Enrutamiento inteligente: los informes van directo al WhatsApp del asesor dueño del enlace."
-        ],
-        soloOption: "Incluye el desarrollo web inmobiliario configurado con enlaces individuales para tu equipo de ventas.",
-        packOption: "Paquete Equipo (+ KonekTags): Llaveros físicos personalizados con el logo de la inmobiliaria y el enlace único de cada asesor."
-      },
-      {
         id: "konektag",
         category: "physical",
         name: "KonekTag",
         icon: "🔑",
-        badge: "Línea Física NFC + QR",
+        badge: "Llavero Inteligente NFC + QR",
         tagline: "Llaveros inteligentes personalizados de acceso inmediato",
         shortDesc: "Lleva tu WhatsApp, redes sociales, ubicación o canción favorita colgados en tus llaves. Acerca el celular y conecta en 1 segundo.",
         plusHighlight: "Chip NFC de alta velocidad + Código QR impreso al reverso.",
@@ -1060,11 +1037,31 @@
         packOption: "Combos para Negocios y Parejas: Paquetes de 2 o más llaveros personalizados con precio preferencial."
       },
       {
+        id: "konekpay",
+        category: "physical",
+        name: "KonekPay",
+        icon: "💸",
+        badge: "Llavero de Cobro NFC + QR",
+        tagline: "Llavero inteligente para cobrar en 1 toque y con 0% comisiones",
+        shortDesc: "Deja de dictar los 18 dígitos de tu CLABE o regalar comisiones de terminal. Acerca tu llavero KonekPay al celular de tu cliente y te transfiere al instante.",
+        plusHighlight: "Copia tu CLABE en 1 clic + envío de comprobante a WhatsApp.",
+        demoUrl: "https://konekprint-stack.github.io/KonekPay/",
+        features: [
+          "Llavero físico personalizado con tu logotipo, chip NFC y código QR de respaldo.",
+          "Botón para copiar hasta 2 cuentas CLABE en 1 clic sin errores de dedo.",
+          "Botón directo para enviarte el comprobante de pago a tu WhatsApp.",
+          "Integración opcional con enlaces de Mercado Pago o PayPal.",
+          "Cero rentas mensuales y 0% comisiones en transferencias."
+        ],
+        soloOption: "Llavero físico KonekPay personalizado y configurado con tus datos bancarios listo para usar.",
+        packOption: "Combo Cobro Mostrador / Equipo: Paquetes de 2 o más llaveros KonekPay para caja, entregas o vendedores."
+      },
+      {
         id: "konekpet",
         category: "physical",
         name: "KonekPet",
         icon: "🐾",
-        badge: "Línea Física NFC + QR",
+        badge: "Placa Inteligente NFC + QR",
         tagline: "Placas inteligentes de rescate para mascotas",
         shortDesc: "Protege a tu perrito o gatito. Si se llega a extraviar, quien lo encuentre acerca su celular y abre tu WhatsApp para avisarte al instante.",
         plusHighlight: "Resistente al agua, sin baterías y con contacto inmediato.",
@@ -1120,10 +1117,10 @@
         main.innerHTML = `
           <!-- HERO -->
           <section class="hero">
-            <div class="hero-badge">⚡ SOLUCIONES DIGITALES + HARDWARE INTELIGENTE</div>
+            <div class="hero-badge">⚡ SOLUCIONES DIGITALES + LLAVEROS INTELIGENTES</div>
             <h1>Digitaliza tu negocio y conéctalo <span>a un solo toque</span></h1>
             <p>
-              Desarrollamos plataformas web listas para usar <strong>sin rentas mensuales</strong> (tiendas, cobros, lealtad e invitaciones) y las potenciamos con paquetes de llaveros inteligentes <strong>KonekTag</strong> para que tus clientes accedan al instante.
+              Desarrollamos plataformas web listas para usar <strong>sin rentas mensuales</strong> (tiendas, lealtad e invitaciones) y las potenciamos con paquetes de llaveros inteligentes <strong>KonekTag</strong> para que tus clientes accedan al instante.
             </p>
             <div class="hero-pills">
               <div class="hero-pill">💻 <strong>100% Web:</strong> Funciona con link y QR</div>
@@ -1204,12 +1201,12 @@
             </div>
           </section>
 
-          <!-- BLOQUE 2: LÍNEA FÍSICA INDEPENDIENTE -->
+          <!-- BLOQUE 2: LÍNEA FÍSICA DE LLAVEROS Y PLACAS -->
           <section>
             <div class="section-head">
-              <span class="section-tag">Línea Física Independiente</span>
-              <h2>Llaveros y Placas Inteligentes (NFC + QR)</h2>
-              <p>Productos físicos listos para conectar tus redes, contacto directo o proteger a tu mascota sin necesidad de plataforma web.</p>
+              <span class="section-tag">Línea Física (NFC + QR)</span>
+              <h2>Llaveros y Placas Inteligentes</h2>
+              <p>Soluciones físicas listas para colgar en tus llaves: comparte tu contacto, cobra sin comisiones o protege a tu mascota en 1 segundo.</p>
             </div>
 
             <div class="products-grid" style="margin-bottom:0;">
@@ -1229,7 +1226,7 @@
                       <span>${p.plusHighlight}</span>
                     </div>
                     <div class="card-cta">
-                      <span>Ver detalles y opciones</span>
+                      <span>${p.demoUrl ? 'Ver detalles y demo' : 'Ver detalles y opciones'}</span>
                       <span>→</span>
                     </div>
                   </div>
@@ -1252,7 +1249,10 @@
         return;
       }
 
-      const waMsg = encodeURIComponent(`Hola KONEK Print & Tech, me interesa cotizar *${product.name}* (me gustaría información de la versión ${product.category === 'digital' ? 'Digital y del Paquete con KonekTags' : 'personalizada'}).`);
+      const waMsg = encodeURIComponent(`Hola KONEK Print & Tech, me interesa cotizar *${product.name}* (${product.category === 'digital' ? 'versión Digital o Paquete con KonekTags' : 'personalizado'}).`);
+      const taggedDemoUrl = product.demoUrl
+        ? `${product.demoUrl}${product.demoUrl.includes('?') ? '&' : '?'}src=portal`
+        : "";
 
       main.innerHTML = `
         <div class="detail-view">
@@ -1294,8 +1294,8 @@
             </div>
 
             <div class="detail-actions">
-              ${product.demoUrl ? `
-                <a href="${product.demoUrl}" target="_blank" rel="noopener" class="btn-primary-demo">
+              ${taggedDemoUrl ? `
+                <a href="${taggedDemoUrl}" target="_blank" rel="noopener" class="btn-primary-demo">
                   🚀 Probar Demo en Vivo
                 </a>
               ` : ''}
@@ -1306,6 +1306,63 @@
           </div>
         </div>
       `;
+    }
+
+    // PANEL DE ESTADÍSTICAS DE TRÁFICO (CounterAPI)
+    async function loadAnalytics() {
+      const container = document.getElementById("analyticsContainer");
+      if (!container) return;
+      container.innerHTML = "Consultando contadores...";
+
+      const pages = [
+        { id: "konek_home", label: "🏠 Portada Principal (Index)" },
+        { id: "konekshop", label: "🛍️ KonekShop" },
+        { id: "konekcard", label: "🎁 KonekCard" },
+        { id: "konekevent", label: "💌 KonekEvent" },
+        { id: "konekparty", label: "📸 KonekParty" },
+        { id: "konekpay", label: "💸 KonekPay" }
+      ];
+
+      const getCount = async (key) => {
+        try {
+          const r = await fetch(`https://api.counterapi.dev/v1/${ANALYTICS_NAMESPACE}/${key}`);
+          if (!r.ok) return 0;
+          const d = await r.json();
+          return d.count || 0;
+        } catch {
+          return 0;
+        }
+      };
+
+      let html = "";
+      for (const p of pages) {
+        if (p.id === "konek_home") {
+          const total = await getCount("konek_home_total");
+          html += `
+            <div style="background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:8px; display:flex; justify-content:space-between;">
+              <strong style="color:#fff;">${p.label}</strong>
+              <span style="color:var(--cyan); font-weight:700;">${total} visitas</span>
+            </div>`;
+        } else {
+          const [total, portal, directo] = await Promise.all([
+            getCount(`${p.id}_total`),
+            getCount(`${p.id}_portal`),
+            getCount(`${p.id}_directo`)
+          ]);
+          html += `
+            <div style="background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:8px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <strong style="color:#fff;">${p.label}</strong>
+                <span style="color:var(--cyan); font-weight:700;">${total} total</span>
+              </div>
+              <div style="font-size:0.75rem; color:#94a3b8; display:flex; justify-content:space-between;">
+                <span>🔗 Desde Index: <b style="color:#e2e8f0;">${portal}</b></span>
+                <span>📲 Directo / NFC / QR: <b style="color:#e2e8f0;">${directo}</b></span>
+              </div>
+            </div>`;
+        }
+      }
+      container.innerHTML = html;
     }
 
     // REPRODUCTOR ALEATORIO DE COMERCIALES
@@ -1359,6 +1416,7 @@
       if (pass === "konek2026") {
         document.getElementById("adminLoginStep").style.display = "none";
         document.getElementById("adminPanelStep").style.display = "block";
+        loadAnalytics();
         renderAdminVideoList();
       } else {
         alert("Contraseña incorrecta");
