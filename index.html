@@ -835,6 +835,22 @@
     }
   </style>
 </head>
+  <!-- RASTREADOR SILENCIOSO DE VISITAS KONEK -->
+<script>
+  (function() {
+    const PAGE_ID = "konek"; // Cambia por: "konekshop", "konekcard", "konekevent", "konekparty" o "konekpay"
+    const NAMESPACE = "konekprint_analytics_2026";
+    const sessionKey = "counted_" + PAGE_ID;
+    if (sessionStorage.getItem(sessionKey)) return;
+    sessionStorage.setItem(sessionKey, "1");
+
+    const params = new URLSearchParams(window.location.search);
+    const origin = params.get("src") === "portal" ? "portal" : "directo";
+
+    fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${PAGE_ID}_total/up`).catch(() => {});
+    fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${PAGE_ID}_${origin}/up`).catch(() => {});
+  })();
+</script>
 <body>
 
   <!-- HEADER -->
