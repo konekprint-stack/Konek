@@ -800,10 +800,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-bright);
       border-radius: 20px;
-      max-width: 500px;
+      max-width: 480px;
       width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
       padding: 24px;
     }
 
@@ -835,22 +833,6 @@
     }
   </style>
 </head>
-  <!-- RASTREADOR SILENCIOSO DE VISITAS KONEK -->
-<script>
-  (function() {
-    const PAGE_ID = "konek"; // Cambia por: "konekshop", "konekcard", "konekevent", "konekparty" o "konekpay"
-    const NAMESPACE = "konekprint_analytics_2026";
-    const sessionKey = "counted_" + PAGE_ID;
-    if (sessionStorage.getItem(sessionKey)) return;
-    sessionStorage.setItem(sessionKey, "1");
-
-    const params = new URLSearchParams(window.location.search);
-    const origin = params.get("src") === "portal" ? "portal" : "directo";
-
-    fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${PAGE_ID}_total/up`).catch(() => {});
-    fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${PAGE_ID}_${origin}/up`).catch(() => {});
-  })();
-</script>
 <body>
 
   <!-- HEADER -->
@@ -872,7 +854,7 @@
         <a href="https://wa.me/5215585547950?text=Hola%20KONEK%20Print%20%26%20Tech,%20vi%20su%20portafolio%20y%20me%20interesa%20cotizar%20una%20soluci%C3%B3n" target="_blank" rel="noopener" class="btn-wa-top">
           📲 WhatsApp
         </a>
-        <button class="btn-admin-gear" onclick="openAdminModal()" title="Panel de Administración">⚙️</button>
+        <button class="btn-admin-gear" onclick="openAdminModal()" title="Gestionar Comerciales">⚙️</button>
       </div>
     </div>
 
@@ -902,12 +884,12 @@
     </div>
   </footer>
 
-  <!-- MODAL ADMIN: ESTADÍSTICAS + COMERCIALES -->
+  <!-- MODAL GESTOR DE COMERCIALES -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-box">
-      <h3>⚙️ Panel de Control KONEK</h3>
+      <h3>🎬 Gestor de Comerciales en Portada</h3>
       <div id="adminLoginStep">
-        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">Ingresa tu clave de administrador para ver estadísticas y gestionar videos:</p>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">Ingresa tu clave de administrador para subir o quitar videos:</p>
         <input type="password" id="adminPassInput" class="modal-input" placeholder="Contraseña" onkeyup="if(event.key==='Enter') verifyAdmin()" />
         <div style="display:flex; gap:8px; justify-content:flex-end;">
           <button class="reel-btn" onclick="closeAdminModal()">Cancelar</button>
@@ -916,26 +898,13 @@
       </div>
 
       <div id="adminPanelStep" style="display:none;">
-        <!-- SECCIÓN DE ESTADÍSTICAS DE TRÁFICO -->
-        <div style="background: rgba(7, 11, 20, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 18px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="color:var(--cyan); font-size:0.92rem;">📊 Estadísticas de Tráfico</strong>
-            <button class="reel-btn" style="padding:4px 10px; font-size:0.76rem;" onclick="loadAnalytics()">🔄 Actualizar</button>
-          </div>
-          <div id="analyticsContainer" style="font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">
-            Cargando métricas...
-          </div>
-        </div>
-
-        <!-- SECCIÓN GESTOR DE COMERCIALES -->
-        <h4 style="color:#fff; font-size:0.95rem; margin-bottom:8px;">🎬 Comerciales en Portada</h4>
-        <p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:10px;">Agrega un video (.mp4) desde tu repositorio o sube uno desde tu dispositivo:</p>
+        <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:10px;">Agrega un video (.mp4) desde tu repositorio o sube uno desde tu dispositivo:</p>
         <input type="text" id="videoTitleInput" class="modal-input" placeholder="Título del comercial (ej. KonekShop en acción)" />
         <input type="text" id="videoUrlInput" class="modal-input" placeholder="Ruta o URL .mp4 (ej. videos/comercial1.mp4)" />
         <input type="file" id="videoFileInput" accept="video/*" class="modal-input" />
-        <button class="reel-btn" style="width:100%; background:var(--cyan); color:#000; margin-bottom:14px;" onclick="addVideoItem()">➕ Agregar Comercial</button>
+        <button class="reel-btn" style="width:100%; background:var(--cyan); color:#000; margin-bottom:16px;" onclick="addVideoItem()">➕ Agregar Comercial</button>
 
-        <div id="videoListContainer" style="max-height:150px; overflow-y:auto; margin-bottom:14px;"></div>
+        <div id="videoListContainer" style="max-height:180px; overflow-y:auto; margin-bottom:14px;"></div>
 
         <div style="display:flex; justify-content:flex-end;">
           <button class="reel-btn" onclick="closeAdminModal()">Cerrar</button>
@@ -946,14 +915,6 @@
 
   <script>
     const WHATSAPP_NUM = "5215585547950";
-    const ANALYTICS_NAMESPACE = "konekprint_analytics_2026";
-
-    // REGISTRO SILENCIOSO DE VISITA A PORTADA PRINCIPAL (1 vez por sesión)
-    (function trackHomeVisit() {
-      if (sessionStorage.getItem("counted_konek_home")) return;
-      sessionStorage.setItem("counted_konek_home", "1");
-      fetch(`https://api.counterapi.dev/v1/${ANALYTICS_NAMESPACE}/konek_home_total/up`).catch(() => {});
-    })();
 
     const PRODUCTS = [
       {
@@ -1266,9 +1227,6 @@
       }
 
       const waMsg = encodeURIComponent(`Hola KONEK Print & Tech, me interesa cotizar *${product.name}* (${product.category === 'digital' ? 'versión Digital o Paquete con KonekTags' : 'personalizado'}).`);
-      const taggedDemoUrl = product.demoUrl
-        ? `${product.demoUrl}${product.demoUrl.includes('?') ? '&' : '?'}src=portal`
-        : "";
 
       main.innerHTML = `
         <div class="detail-view">
@@ -1310,8 +1268,8 @@
             </div>
 
             <div class="detail-actions">
-              ${taggedDemoUrl ? `
-                <a href="${taggedDemoUrl}" target="_blank" rel="noopener" class="btn-primary-demo">
+              ${product.demoUrl ? `
+                <a href="${product.demoUrl}" target="_blank" rel="noopener" class="btn-primary-demo">
                   🚀 Probar Demo en Vivo
                 </a>
               ` : ''}
@@ -1322,63 +1280,6 @@
           </div>
         </div>
       `;
-    }
-
-    // PANEL DE ESTADÍSTICAS DE TRÁFICO (CounterAPI)
-    async function loadAnalytics() {
-      const container = document.getElementById("analyticsContainer");
-      if (!container) return;
-      container.innerHTML = "Consultando contadores...";
-
-      const pages = [
-        { id: "konek_home", label: "🏠 Portada Principal (Index)" },
-        { id: "konekshop", label: "🛍️ KonekShop" },
-        { id: "konekcard", label: "🎁 KonekCard" },
-        { id: "konekevent", label: "💌 KonekEvent" },
-        { id: "konekparty", label: "📸 KonekParty" },
-        { id: "konekpay", label: "💸 KonekPay" }
-      ];
-
-      const getCount = async (key) => {
-        try {
-          const r = await fetch(`https://api.counterapi.dev/v1/${ANALYTICS_NAMESPACE}/${key}`);
-          if (!r.ok) return 0;
-          const d = await r.json();
-          return d.count || 0;
-        } catch {
-          return 0;
-        }
-      };
-
-      let html = "";
-      for (const p of pages) {
-        if (p.id === "konek_home") {
-          const total = await getCount("konek_home_total");
-          html += `
-            <div style="background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:8px; display:flex; justify-content:space-between;">
-              <strong style="color:#fff;">${p.label}</strong>
-              <span style="color:var(--cyan); font-weight:700;">${total} visitas</span>
-            </div>`;
-        } else {
-          const [total, portal, directo] = await Promise.all([
-            getCount(`${p.id}_total`),
-            getCount(`${p.id}_portal`),
-            getCount(`${p.id}_directo`)
-          ]);
-          html += `
-            <div style="background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:8px;">
-              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                <strong style="color:#fff;">${p.label}</strong>
-                <span style="color:var(--cyan); font-weight:700;">${total} total</span>
-              </div>
-              <div style="font-size:0.75rem; color:#94a3b8; display:flex; justify-content:space-between;">
-                <span>🔗 Desde Index: <b style="color:#e2e8f0;">${portal}</b></span>
-                <span>📲 Directo / NFC / QR: <b style="color:#e2e8f0;">${directo}</b></span>
-              </div>
-            </div>`;
-        }
-      }
-      container.innerHTML = html;
     }
 
     // REPRODUCTOR ALEATORIO DE COMERCIALES
@@ -1432,7 +1333,6 @@
       if (pass === "konek2026") {
         document.getElementById("adminLoginStep").style.display = "none";
         document.getElementById("adminPanelStep").style.display = "block";
-        loadAnalytics();
         renderAdminVideoList();
       } else {
         alert("Contraseña incorrecta");
